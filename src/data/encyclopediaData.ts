@@ -7,6 +7,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Prologue — Midgar Training Simulation',
     hpNormal: '7,870',
+    hpHard: '9,230 (PSP)',
     weaknesses: 'None (Immune: Poison, Stop, Stun)',
     stealAndDrop: 'No steal / No drop (tutorial encounter)',
     tactics:
@@ -30,6 +31,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Ch. 1 — Fort Tamblin (End Boss)',
     hpNormal: '6,720',
+    hpHard: '19,630 (PSP)',
     weaknesses: 'Weak: Ice (200%) · Absorbs: Fire',
     stealAndDrop: 'No steal / Story clear reward',
     tactics:
@@ -54,6 +56,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Ch. 2 — Banora Factory Outskirts',
     hpNormal: '11,740 (PSP: 8,740)',
+    hpHard: '20,270 (PSP)',
     weaknesses: 'None',
     stealAndDrop: 'Steal: Potion (Hi-Potion rare) · Drop: Potion (Force Bracelet rare) · 280 Gil',
     tactics:
@@ -66,7 +69,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Ch. 3 — LOVELESS Avenue',
     hpNormal: '11,900 (PSP: 8,400)',
-    hpHard: '29,730 (PSP)',
+    hpHard: '11,900 (Reunion, reported; PSP: 29,730)',
     weaknesses: 'None (Susceptible to Poison; Immune: Death, Stop, Zantetsuken)',
     stealAndDrop: 'Steal: Ether (Hi-Potion rare) · Drop: Potion (MAG Mako Stone rare; PSP story clear: Barrier)',
     tactics:
@@ -127,7 +130,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     name: 'Genesis',
     category: 'Story Boss',
     location: 'Ch. 5 — Modeoheim Mako Excavation Facility',
-    hpNormal: '14,800',
+    hpNormal: '17,800 (Reunion; PSP: 14,800)',
+    hpHard: '48,060 (Reunion)',
     weaknesses: 'None (Alternates physical or magic nullification)',
     stealAndDrop: 'Steal: Elixir (Elixir x2 rare) · Drop: MBarrier (also unlocks Genesis DMW)',
     tactics:
@@ -151,9 +155,9 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     spoilerAlias: 'Ch. 5 Boss',
     category: 'Story Boss',
     location: 'Ch. 5 — Modeoheim Bathhouse 2F Hall',
-    hpNormal: '27,800 (PSP)',
-    hpHard: '79,890 (PSP)',
-    weaknesses: 'No elemental weakness on PSP. Dispel removes its shields.',
+    hpNormal: '31,800 (Reunion; PSP: 27,800)',
+    hpHard: '101,760 (Reunion; PSP: 79,890)',
+    weaknesses: 'Weak: Fire & Ice · Neutral: Lightning (Reunion; neutral on PSP). Dispel removes its shields.',
     stealAndDrop: 'Steal: Bronze Armlet · Drop: Lightning Armlet',
     tactics:
       '[[SPOILER:Ch. 5 Boss|Angeal Penance]] casts Defense of Lust (Barrier and MBarrier) and heals with End of Gluttony—clear its buffs right away with Dispel. Wear the Lightning Armlet from the Boiler Room (or a Thunder or Bolt Armlet) and stay behind its flanks: it favors Thunder of Envy from behind, which your armlet cuts or absorbs while you land critical hits. Heal after Charge of Greed and keep above 3,000 HP for Unleashed Wrath (~2,400 damage).',
@@ -215,6 +219,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Ch. 8 — Mt. Nibel Reactor Entrance (with 2x G Legion)',
     hpNormal: '16,610',
+    hpHard: '91,880 (PSP)',
     weaknesses: 'None',
     stealAndDrop: 'Steal: Mute Shock (Mortal Shock rare) · Drop: Gravity',
     tactics:
@@ -253,8 +258,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     spoilerAlias: 'Ch. 9 Gongaga Boss',
     category: 'Story Boss',
     location: 'Ch. 9 — Gongaga Abandoned Mako Reactor',
-    hpNormal: '98,540',
-    hpHard: '501,330 (PSP)',
+    hpNormal: '78,830 (Reunion Ch. 9; M5-2-3 / PSP: 98,540)',
+    hpHard: '467,461 (Reunion Ch. 9; M5-2-3: 549,853; PSP: 501,330)',
     weaknesses: 'Halves: Fire, Ice, Thunder (Reunion)',
     stealAndDrop: 'Steal: Dark Matter (x2 rare) · Drop: Status Ward',
     tactics:
@@ -290,8 +295,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     spoilerAlias: 'Ch. 10 Final Boss (Phase 1)',
     category: 'Story Boss',
     location: 'Ch. 10 — Banora Underground (Light of Doom)',
-    hpNormal: '600,000 (Planted Sword: 230,000)',
-    hpHard: '950,000 (PSP; Sword: 754,350)',
+    hpNormal: '400,000 (Reunion, shared with Materia; PSP: 600,000 / Sword: 230,000)',
+    hpHard: '2,232,000 (Reunion, shared with Materia; PSP: 950,000 / Sword: 754,350)',
     weaknesses: 'Elemental magic hits Avatar from range; Costly Punch shreds the planted Sword (Shadow Flare and Flare are non-elemental magic—reduce their damage with MBarrier or Wall and high SPR)',
     stealAndDrop: 'Summoned G Shadow adds drop Soma, Ether, Hi-Potion (Elixir rare)',
     tactics:
@@ -303,8 +308,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     spoilerAlias: 'Ch. 10 Final Boss (Phase 2)',
     category: 'Story Boss',
     location: 'Ch. 10 — Banora Underground (Final Duel)',
-    hpNormal: '99,999',
-    hpHard: '623,520 (PSP Hard; ~6x Normal)',
+    hpNormal: '118,999 (Reunion; PSP: 99,999)',
+    hpHard: '713,944 (Reunion; PSP: 623,520)',
     weaknesses: 'None',
     stealAndDrop: 'Story climax — unlocks SOLDIER of Legend if Difficulty is set to Hard',
     tactics:
@@ -317,6 +322,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M2-2-6 · M2-5-4..6 · M7-6-6 · M10-2-3',
     hpNormal: '999,999',
+    editionNote: 'Reunion guides list 999,999 HP without a separate Hard figure. Answer its four requests rather than trying to deplete its HP.',
     weaknesses: 'Neutral (Do NOT kill—satisfy its exact 4-ability request sequence)',
     stealAndDrop: 'No steal · First appease unlocks Magic Pot DMW; M7-6-6 drops Genji Shield',
     tactics:
@@ -350,6 +356,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M6-1-5 (unlocks M10-2-1) · M10-2-1',
     hpNormal: '9,999',
+    editionNote: 'Reunion guides list 9,999 HP without a separate Hard figure.',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: ATK/HP Mako Stone · Drop: Potion (Power Wrist rare) · 500 Gil',
     tactics:
@@ -383,6 +390,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M3-1-3 (Southeast, unlocks M10-1-1) · M10-1-1',
     hpNormal: '99',
+    hpHard: '1,460 (PSP)',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Bronze Armlet (Silver Armlet rare)',
     tactics:
@@ -405,6 +413,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M9-5-2 · M9-5-3 (Best SP Farm)',
     hpNormal: '67,850',
+    hpHard: '101,101 (PSP)',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Tri-Fire (Tri-Thundaga rare) · Drop: Mythril Armlet',
     tactics:

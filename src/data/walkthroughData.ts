@@ -52,7 +52,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Behemoth',
-      hpNote: '7,870 HP on Normal',
+      hpNote: '7,870 HP Normal (PSP Hard: 9,230)',
+      pspHpNote: '7,870 HP Normal / 9,230 Hard (PSP)',
       weaknesses: 'None; Blizzaga and Firaga work well because of its large hitbox.',
       strategy: [
         'Use the opening after the front claw swipes to move behind it, then disengage before the tail swings.',
@@ -104,7 +105,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Vajradhara Wu & Tai', 'Ifrit'],
     boss: {
       name: 'Ifrit',
-      hpNote: '6,720 HP Normal · Preceded by Vajradhara Wu & Tai (2,900 HP each)',
+      hpNote: '6,720 HP Normal (PSP Hard: 19,630) · Preceded by Vajradhara Wu & Tai (2,900 HP each)',
+      pspHpNote: '6,720 HP Normal / 19,630 Hard (PSP) · Preceded by Vajradhara Wu & Tai (2,900 HP each)',
       weaknesses: 'Weak to Ice (200%) · Absorbs Fire',
       abilityGaugeTip:
         'Cast Blizzard or Blizzara as soon as Hellfire starts charging to drain the Ability Gauge and cut or cancel the blast.',
@@ -221,7 +223,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Guard Spider', 'Bahamut'],
     boss: {
       name: 'Bahamut',
-      hpNote: '11,740 HP Reunion Normal (8,740 HP PSP Normal)',
+      hpNote: '11,740 HP Reunion Normal (PSP: 8,740 Normal / 20,270 Hard)',
+      pspHpNote: '8,740 HP Normal / 20,270 Hard (PSP)',
       weaknesses: 'None',
       abilityGaugeTip:
         'Hit Bahamut with Thunder, Blizzard, and stored Limit Breaks while Megaflare charges to lower its damage.',
@@ -245,7 +248,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'When the elevator stops during the Shinra attack, pick "Get off and look around" and rescue all 5 groups (3 on the 49F SOLDIER Floor and 2 on LOVELESS Avenue) for Everyone’s Hero. Mako Reactor 5 closes this chapter, so bring Poison and Silence protection.',
     editionDelta: {
       reunionHd:
-        'G Eraser has 11,900 HP, and Pile, Cutter, and Shot Machine have 11,253, 10,780, and 9,658 HP. In Reunion, Materia Fusion previews the result before you confirm.',
+        'G Eraser has 11,900 HP on Normal (reported for Hard too, but not confirmed). Pile, Cutter, and Shot Machine have 11,253, 10,780, and 9,658 HP on Normal. Materia Fusion previews the result before you confirm.',
       psp2007:
         'G Eraser has 8,400 HP (and drops Barrier), and Pile, Cutter, and Shot Machine have 10,230, 9,800, and 8,780 HP.',
     },
@@ -561,7 +564,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Modeo Ravine (no map): Follow the East Ravine into the Southwest Ravine to meet Cloud. This unlocks his Meteor Shots on your DMW at five times its usual rate. Backtrack down the long path behind you for a Gris-Gris Bag, which blocks Curse. Continue to North Ravine. Choose Cloud’s first dialogue option if you want to see the guards’ patrols, then make a manual save before entering the facility grounds.',
       'Infiltration, Power Attack and Stop: Squat to warm up while the left guard walks away. Run left for the Power Attack chest, then duck behind the blue crates and crouch. When he walks away again, hug the left wall to the far corner chest for Stop. Squat behind cover whenever needed so your temperature stays above 26.0°C.',
       'Infiltration, Death and exit: Wait in cover at the fork until one guard walks left and the other two move right. Follow the lone guard, slip behind the junk beside the chest, and crouch until he turns away. Open the Death chest, then follow the path past Sprint Shoes and Pearl Necklace to the facility door.',
-      'Excavation Facility and Genesis (14,800 HP): Take the left stairs all the way down for an X-Potion chest, then return to the save point. Equip the Gris-Gris Bag, Poison protection, and Dispel. Ride the elevator down to fight Genesis. Cast Barrier, clear his Defense, Magic Defense, and Regen with Dispel or switch between sword strikes and spells. Guard Black Feathers and dodge Dark Energy. Steal Elixirs if you need them. Winning gets you MBarrier and adds Genesis to the DMW.',
+      'Excavation Facility and Genesis (17,800 HP Reunion / 14,800 PSP): Take the left stairs all the way down for an X-Potion chest, then return to the save point. Equip the Gris-Gris Bag, Poison protection, and Dispel. Ride the elevator down to fight Genesis. Cast Barrier, clear his Defense, Magic Defense, and Regen with Dispel or switch between sword strikes and spells. Guard Black Feathers and dodge Dark Energy. Steal Elixirs if you need them. Winning gets you MBarrier and adds Genesis to the DMW.',
       'Modeoheim Village and Bathhouse Entrance: Step outside, save, and open three village chests for 3,000 Gil, MP Up, and Blizzara. Inside the Bathhouse Entrance, turn right for a Hi-Potion chest, then go downstairs to the wall phone with the blinking red light on the west wall and pick the first option until you hear all 23 voicemails. Open the nearby Ether chest, grab the new glowing orb across from it by the crates for a Power Wrist, then go back upstairs and check the rubble on the left to pick up the Boiler Handle.',
       'Bathhouse Interior and A-Griffon (9,850 HP): Dodge its fast Feather Shots, piercing Maser, and Stun-causing Pressure. Watch for Fira and Drain. If it starts casting Wall, rush behind it to interrupt or remove Wall with Dispel. On PSP it drops Cura. Open the nearby Ether chest (leave the hot-spring chest for now) and go upstairs to check on Cloud and Tseng.',
       'Boiler Room valve, Lightning Armlet, and Dispel: Go downstairs and U-turn northwest under the far stairs for a Force Bracelet chest. Climb those stairs and use the Boiler Handle on the valve to clear the steam. Drop back beneath the stairs for the Lightning Armlet, then walk back to the Bathhouse Interior and wade into the cooled hot spring for Dispel.',
@@ -580,10 +583,11 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     boss: {
       name: 'Angeal Penance',
       spoilerAlias: 'Ch. 5 Boss',
-      pspHpNote: '27,800 HP on Normal, 79,890 on Hard',
-      weaknesses: 'Dispel removes its shields.',
+      hpNote: '31,800 HP Normal / 101,760 Hard (Reunion)',
+      pspHpNote: '27,800 HP Normal / 79,890 Hard (PSP)',
+      weaknesses: 'Weak to Fire and Ice, neutral to Lightning in Reunion (no elemental weakness on PSP). Dispel removes its shields.',
       abilityGaugeTip:
-        'Hit it with Thundara, Firaga, melee combos, and stored Limit Breaks whenever Unleashed Wrath charges.',
+        'Hit it with Firaga, Blizzaga, melee combos, and stored Limit Breaks whenever Unleashed Wrath charges.',
       strategy: [
         'Against Genesis first, wear the Gris-Gris Bag against Black Flurry’s Curse, cast Dispel on his shields and Regen, and alternate between sword strikes and spells.',
         'Against [[SPOILER:Ch. 5 Boss|Angeal Penance]], wear the Lightning Armlet from the Boiler Room (or a Thunder/Bolt Armlet) and stay right behind its flanks. It favors Thunder of Envy when you are behind it, which your armlet cuts or absorbs while you land critical hits.',
@@ -958,7 +962,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Waterfall minigame (Waterfall Chaser): Before walking to the Gongaga Hills exit, run back and forth to win at least 7 random battles. Save if you like, then approach the exit and pick the first option to start A Cascade of Treasure. Stand facing the waterfall from the center—every wave repeats the same order: 1) Center chest, 2) Two monsters on the left and right (sprint to the side bank so you do not get stunned), 3) Far-left chest, and 4) Far-right chest.',
       'Waterfall rewards and retries: You get a Hi-Potion for 1–4 chests, an extra X-Potion for 5–7, an Elixir at 8–9, and Goblin Punch at 10 or more. A perfect run earns 3,000 Gil for 10 chests in Reunion or 3,300 Gil for 11 on PSP. In Reunion, 10 chests also earns Waterfall Chaser. To try again, leave and re-enter the Hills, then win 7 more battles.',
       'Fuse Costly Punch: Buy a Limit Break Materia such as Octaslash or Lucky Stars for 10,000 Gil from Research Dept. QMC+. Combine it with Goblin Punch in Materia Fusion. Costly Punch ignores enemy VIT and can hit above 9,999 if you raise your damage limit.',
-      'Return to the reactor: Save on the way back, equip Gris-Gris Bag and Sprint Shoes to protect against Curse and Stop, and bring gear to block Poison and Silence. Use Costly Punch and Blast Wave or Darkness against [[SPOILER:the rogue scientist|Hollander]] (98,540 HP).',
+      'Return to the reactor: Save on the way back, equip Gris-Gris Bag and Sprint Shoes to protect against Curse and Stop, and bring gear to block Poison and Silence. Use Costly Punch and Blast Wave or Darkness against [[SPOILER:the rogue scientist|Hollander]] (78,830 HP Reunion / 98,540 PSP).',
     ],
     pickups: [
       {
@@ -997,7 +1001,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     boss: {
       name: 'Hollander',
       spoilerAlias: 'Ch. 9 Gongaga Boss',
-      hpNote: '98,540 HP Normal + up to 6 Land Worms',
+      hpNote: '78,830 HP Normal / 467,461 Hard Reunion Ch. 9 (M5-2-3: 98,540 / 549,853) + up to 6 Land Worms',
+      pspHpNote: '98,540 HP Normal / 501,330 Hard (PSP) + up to 6 Land Worms',
       weaknesses: 'Halves: Fire, Ice, Thunder (Reunion) — Costly Punch & physical crits dominate',
       abilityGaugeTip:
         'Interrupt his Invincible cast ("I\'m all right now!") and break Dimensional Missile with Costly Punch / Battle Stance.',
@@ -1135,7 +1140,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     boss: {
       name: 'Genesis Avatar',
       spoilerAlias: 'Ch. 10 Final Boss (Phase 1 & 2)',
-      hpNote: 'Normal: Avatar 600,000 HP, Sword 230,000 HP; second phase 99,999 HP',
+      hpNote: 'Reunion: Avatar/Materia 400,000 Normal / 2,232,000 Hard; Finale 118,999 Normal / 713,944 Hard',
+      pspHpNote: 'PSP: Avatar 600,000 (Sword 230,000) Normal / 950,000 (Sword 754,350) Hard; Finale 99,999 Normal / 623,520 Hard',
       weaknesses: 'Elemental magic hits Avatar from range; Costly Punch pierces all VIT on Sword & Phase 2 (Shadow Flare is non-elemental—use MBarrier/Wall + high SPR!)',
       abilityGaugeTip:
         'In Reunion, focus burst damage on the current target to weaken Purgatorial Wave in phase one or Apocalypse in phase two.',

@@ -204,22 +204,27 @@ export const BUSTER_SWORD_MILESTONES: {
   {
     threshold: 'Per-Battle Cap: +0.57%',
     unlock: '+0.25% Strong Attack KO, +0.25% Command Materia KO, and +0.07% Guard',
-    note: 'Grind quickly in M1-1-1: block a hit in Battle Stance, defeat one trooper with a Strong Attack, and defeat another with a Battle Stance Command Materia like Assault Twister+.',
+    note: 'Grind quickly in M1-1-1: block a hit in Battle Stance (0.07–0.08%), defeat one trooper with a Strong Attack (+0.25%), and defeat another with a Battle Stance Command Materia like Assault Twister+ (+0.25%). Each action category caps around 26% lifetime (reported).',
   },
   {
-    threshold: 'Damage Limit Break',
+    threshold: 'Damage Limit Break (~14–23%)',
     unlock: '99,999 Damage in Battle Stance (plus a +10% Proficiency bonus)',
-    note: 'Land hits of at least 9,999 from Battle Stance to work toward this skill. Once it unlocks, you can deal up to 99,999 in stance without Brutal or Genji Glove.',
+    note: 'Typically unlocks around ~14–23% Proficiency after reaching a Battle Stance damage threshold (reported; exact trigger count not confirmed). Once unlocked, you can deal up to 99,999 in stance without Brutal or Genji Glove.',
   },
   {
-    threshold: 'Barrier Piercing & Barrier Break',
+    threshold: 'Barrier Piercing & Barrier Removal',
     unlock: 'Ignore, then Remove Enemy Physical Barriers (+5% bonus each)',
-    note: 'Hit enemies with Barrier or Null Physical from Battle Stance to unlock Barrier Piercing, then Barrier Break. These skills don’t remove MBarrier or Null Magic.',
+    note: 'Defeat Barrier-bearing enemies with Battle Stance Strong Attacks or Command Materia to unlock Barrier Piercing (+5%), then continue defeating Barrier enemies to unlock Barrier Removal (+5%) (reported; exact trigger counts not confirmed). Does not remove MBarrier or Null Magic.',
+  },
+  {
+    threshold: '100% True Cap',
+    unlock: 'Full Mastery (No 95% Wall)',
+    note: 'Buster Sword Proficiency caps at 100%, not 95% (unlocking a red Battle Stance aura at 100%). The apparent 95% wall happens when Barrier Removal is still locked—farm Barrier-bearing enemies (such as M9-6-5) in Battle Stance after Barrier Piercing to earn the final +5%.',
   },
   {
     threshold: 'New Game+',
     unlock: 'Keep Your Sword Skills',
-    note: 'Your Proficiency carries over. You can train it again once Zack gets the Buster Sword back.',
+    note: 'Your Proficiency carries over up to the 100% cap. You can train it again once Zack gets the Buster Sword back.',
   },
 ];
 
