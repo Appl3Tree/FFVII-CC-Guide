@@ -20,7 +20,7 @@ export const CHAPTER_META: {
   { id: 'prologue', order: 0, label: 'Prologue: Embrace Your Dreams', shortLabel: 'Prologue', pspNumber: 'PSP Ch. 1', location: 'Midgar Training Simulation' },
   { id: 'ch1', order: 1, label: "Ch. 1: He Wouldn't Betray Us", shortLabel: 'Ch. 1', pspNumber: 'PSP Ch. 2', location: 'Wutai · Fort Tamblin' },
   { id: 'ch2', order: 2, label: "Ch. 2: We're Not Monsters", shortLabel: 'Ch. 2', pspNumber: 'PSP Ch. 3', location: 'Midgar → Banora Village' },
-  { id: 'ch3', order: 3, label: 'Ch. 3: Angels Dream of One Thing', shortLabel: 'Ch. 3', pspNumber: 'PSP Ch. 4', location: 'Shinra HQ · LOVELESS Ave' },
+  { id: 'ch3', order: 3, label: 'Ch. 3: Angels Dream of One Thing', shortLabel: 'Ch. 3', pspNumber: 'PSP Ch. 4', location: 'Shinra HQ · LOVELESS Ave · Mako Reactor 5' },
   { id: 'ch4', order: 4, label: 'Ch. 4: Where Did Everyone Go?', shortLabel: 'Ch. 4', pspNumber: 'PSP Ch. 5', location: 'Sector 5 Slums → Hojo Lab' },
   { id: 'ch5', order: 5, label: 'Ch. 5: Protect Your SOLDIER Honor', shortLabel: 'Ch. 5', pspNumber: 'PSP Ch. 6', location: 'Midgar → Modeoheim' },
   { id: 'ch6', order: 6, label: 'Ch. 6: Did Genesis Really Die?', shortLabel: 'Ch. 6', pspNumber: 'PSP Ch. 7', location: 'Junon Perimeter & Airport' },

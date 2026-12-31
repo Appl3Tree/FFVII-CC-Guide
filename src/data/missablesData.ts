@@ -28,12 +28,12 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     chapterId: 'ch2',
     chapterLabel: 'Ch. 2 (PSP Ch. 3)',
     severity: 'high',
-    cutoffPoint: "Entering Banora Factory without inspecting glowing spots, or failing to reach Angeal's house in 45 seconds.",
+    cutoffPoint: "Entering Banora Factory without preregistering all 5 glowing spots, missing an incoming shell, or failing to reach Angeal's house before the countdown expires.",
     consequence: "Permanently misses Slicin' SOLDIER and Banora Treasures trophies.",
     howToSecure: [
-      'Inspect all 5 sparkling spots around Banora Village BEFORE entering the Banora Factory.',
+      'Examine all 5 glowing Lifestream spots around Banora Village (opposite house, well, Angeal house, path intersection crates, cliff by Tseng) BEFORE entering Banora Factory.',
       'Save at the Factory save point before exiting to face the 10-shell bombardment.',
-      "Slice all 10 consecutive incoming shells without missing (Slicin' SOLDIER), then collect all 5 glowing items and reach Angeal's house within 45 seconds.",
+      "Slice all 10 consecutive incoming shells without missing (Slicin' SOLDIER) to earn the maximum countdown (45 seconds in Reunion / 60 seconds in PSP; fewer cuts reduce both time and Gil!), then collect all 5 items and enter Angeal's house before 0:00.",
     ],
   },
   {
@@ -55,13 +55,13 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     chapterId: 'ch4',
     chapterLabel: 'Ch. 4 (PSP Ch. 5)',
     severity: 'high',
-    cutoffPoint: 'Speaking to Bruno at Sector 5 Market with under 80 hidden affection points (or leaving Ch. 7 for minigames).',
+    cutoffPoint: 'Exiting Sector 5 Market south to Bruno with under 75 hidden affection points (Ch. 4 only for Good Match For Aerith; Ch. 7 PONR for the 3 minigames).',
     consequence: 'Permanently misses Good Match For Aerith (Ch. 4 only!), plus Master Blender, Bingo! & Godlike by end of Ch. 7.',
     howToSecure: [
-      'Choose polite dialogue with Aerith and recover the boy stolen wallet.',
-      'Blend 3 perfect perfumes in a row at Shopping Paradise (+15 affection + Master Blender).',
-      'Win the number-guessing game using Aerith + the boy overlapping number (Bingo!) and grab 20 materia in under 14 seconds at Item World (Godlike).',
-      'Speak to Bruno afterward to confirm he says you and Aerith make a good couple.',
+      'Before recovering the wallet, maximize +60 affection: try south gate first, talk to all 3 shop clerks (+10 each), choose Wait 10x with the SE girl (+10), give 5 Potions to the NW boy (+10 & halves game fee to 50 Gil), then tell Aerith "I\'ll go buy the medicine for you." (+10).',
+      'Blend 3 perfect perfumes in a row at Shopping Paradise (+15 affection -> 75 total + Master Blender).',
+      'Bingo! uses the overlap between Aerith and the boy’s hints but grants no affection. Return 20 materia to the clerk in under 14s in Reunion (23s or less for the top PSP rating) for +5, which can replace one perfect blend.',
+      'Claim Soma/Hi-Potion/Remedy from the SW clerk, finish the Park date, and exit south so Bruno says you and Aerith make a good couple (and gives Steal Materia!).',
     ],
   },
   {
@@ -73,9 +73,9 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     cutoffPoint: "Leaving Hojo's Lab after the Bahamut Fury alert or letting the 3-minute 67F timer expire.",
     consequence: 'Permanently misses Precise Restoration, Of Significant Worth, and Cell Raider.',
     howToSecure: [
-      'Hit confirm at exact 5s/0s on the Mako Recovery Unit for 100% recovery (Precise Restoration).',
-      'Answer Hojo: A SOLDIER operative like Sephiroth -> State-of-the-art science and technology -> A person unafraid to challenge Shinra (Of Significant Worth).',
-      'EQUIP STEAL BEFOREHAND! Steal keys from all 6 roaming Experiments on 67F and open/check all 6 cells within 3 minutes (Cell Raider).',
+      'On the east Mako Recovery Unit (counts 5->4->3 then hides numbers), press confirm at exact 0s (5.0s elapsed) for 100% / 100 SP (Precise Restoration; retry freely on the spot).',
+      'Answer Hojo in the Fusion Chamber: A SOLDIER operative like Sephiroth (300 SP) -> State-of-the-art science and technology (400 SP) -> A person unafraid to challenge Shinra (300 SP) for Of Significant Worth.',
+      'EQUIP STEAL BEFOREHAND! Steal Jail Cell Keys from all 6 roaming Experiment No. 97 enemies on 67F and open/loot all 6 cells (18 chests total) within 3 minutes (Cell Raider).',
     ],
   },
   {
@@ -157,7 +157,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
       'Immediately upon exiting Shinra Manor in Ch. 9, run to the NE corner behind the low fence for Wonder #7 (Wall materia) BEFORE triggering inn fights.',
       'Clear all 8 sniper points without letting any Gun Bull Head escape (Zack the Sniper).',
       'Loot the Research Dept. QMC+ chest in the south corner of Gongaga Outskirts — sells 6 character DMW boost materia and -ga spells!',
-      'Win at least 7 random battles in Gongaga Hills before triggering the waterfall, then collect 10/10 chests for Goblin Punch (Costly Punch base).',
+      'Win at least 7 random battles in Gongaga Hills before approaching the exit to trigger the waterfall, then collect 10/10 chests in Reunion (10+ of 11 max in PSP) for Goblin Punch (Costly Punch base).',
     ],
   },
   {
@@ -169,7 +169,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     cutoffPoint: 'Entering the final boss door in Banora Underground without keeping a permanent manual save (NO postgame free roam!).',
     consequence: 'NG+ resets all 300 Missions! Entering without finishing Cage Opener, 300 Missions, Minerva, Genji, DMW 100%, or toggling Hard Mode forces a replay.',
     howToSecure: [
-      'Complete Cage Opener (4 LOVELESS gravestones in Depths of Judgement + 5 crystal stalactite foes in Lake of Oblivion).',
+      'Read the LOVELESS Prologue in the Depths of Judgment, Act I at the lake entrance, Act II in Howling Fang and Act III at the Portal of Severance; then defeat all five Lake of Oblivion spring encounters for Cage Opener.',
       'Keep a dedicated manual save at the FINAL SAVE POINT before the door.',
       'Finish all 300 Missions (reopen menu for Heike Soul), 100% DMW (open DMW menu for Genji Armor), all 4 Genji pieces, and Minerva M9-6-6 on Normal.',
       'Finally, open Options -> Gameplay Settings -> Difficulty = Hard right before entering the final door to earn SOLDIER of Legend!',
@@ -243,7 +243,7 @@ export const WUTAI_SPIES: WutaiSpyEntry[] = [
     order: 3,
     missionCode: 'M4-3-3',
     location: 'Shinra HQ — Entrance 2F (upstairs outside the elevator)',
-    disguise: 'Male Shinra Employee in grey suit exiting the upper elevator (walk around 2F if not yet spawned). Speak 3x in a row!',
+    disguise: 'Approach the 2F elevators and back away toward the stairs. When you hear the chime, speak three times to the employee exiting the lift.',
   },
   {
     id: 'spy-4',
@@ -282,7 +282,7 @@ export const SEVEN_WONDERS: SevenWonderEntry[] = [
     number: 2,
     chapterLabel: 'Ch. 8 (Before Inn Scene)',
     location: 'Nibelheim — Inn 2F',
-    puzzleAndSolution: 'Examine the painting of a chair upstairs -> report to boy -> return upstairs to see the painting changed -> loop up/down the stairs until the suspicious man runs upstairs -> confront him.',
+    puzzleAndSolution: 'Examine the painting of the girl upstairs -> report to boy -> return upstairs to see an empty chair -> loop up/down the Inn stairs until the Innkeeper walks up -> follow at a distance (do not overtake) -> catch him behind the painting (re-checking when the girl returns grants repeatable 3–108 Gil) -> report to boy.',
     reward: '2,000 Gil',
   },
   {
@@ -290,15 +290,15 @@ export const SEVEN_WONDERS: SevenWonderEntry[] = [
     number: 3,
     chapterLabel: 'Ch. 8 (Before Inn Scene)',
     location: 'Mt. Nibel — Trail (East path)',
-    puzzleAndSolution: 'Defeat all 3 Bombs before ANY self-destructs using Blizzara/Blizzaga in exact order: Right -> Left -> Middle. Exit and re-enter the screen to respawn if one explodes.',
-    reward: 'Gold Shard',
+    puzzleAndSolution: 'Defeat Remedy Bomb, Touchy Bomb & Gray Bomb (15,530 HP each) before ANY self-destructs—hitting a swelling bomb shrinks it back down; focus Right -> Left -> Middle with Blizzara/Blizzaga (exit/re-enter to respawn if one explodes) -> turn Gold Shard in to boy.',
+    reward: 'Gold Shard -> Safety Bit (from boy)',
   },
   {
     id: 'wonder-4',
     number: 4,
     chapterLabel: 'Ch. 8 (Before Inn Scene)',
     location: 'Shinra Manor — 2F NW Locked Safe',
-    puzzleAndSolution: 'Peer through 4 keyholes for randomized digits: 1st digit (NE upstairs) = books NOT on shelves · 2nd digit (E downstairs) = Funny Faces · 3rd digit (W upstairs) = apples + juice cans · 4th digit (W downstairs) = chairs. Enter the 4-digit code into the NW upstairs safe!',
+    puzzleAndSolution: 'Peer through 4 keyholes for randomized digits: 1st (2F NE) = books NOT on shelves (books on shelf tops, floor & right chair ALL count!) · 2nd (1F E) = Funny/Dorky Faces (wait—they briefly vanish & hide on edges!) · 3rd (2F W) = Banora apples + juice cans (do NOT count green Potions!) · 4th (1F W) = chairs -> open 2F NW safe & report to boy.',
     reward: 'Vital Slash (Master, ATK +15)',
   },
   {
@@ -354,7 +354,7 @@ export const FLOWER_WAGON_PARTS: FlowerWagonPartEntry[] = [
     wagonType: 'Basic (Story)',
     partName: 'How to Build a Wagon',
     earliestChapter: 'Ch. 7',
-    acquisition: 'Examine the Trooper helmet resting on the ground outside Sector 5 Church.',
+    acquisition: 'After collecting Used Tools, Old Lumber and Worn Tires, recheck the Shinra Army Mask on the ground outside Sector 5 Church.',
   },
   {
     id: 'wagon-cute-craftsman',

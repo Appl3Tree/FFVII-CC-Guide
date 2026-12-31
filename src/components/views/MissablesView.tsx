@@ -239,8 +239,8 @@ export function MissablesView({
           <p className="mb-3 text-xs text-[var(--ink-secondary)]">
             Build all <strong>3 Flower Wagons</strong> (Basic, Cute, Cool) in{' '}
             <strong>Chapter 7 before leaving Midgar</strong>. After building the Basic wagon, pick{' '}
-            <em>&ldquo;Wait, I need a little more time!&rdquo;</em> to hand in the Cute and Cool
-            parts for <strong>Midgar Full of Flowers</strong>!
+            <em>&ldquo;Wait, I need a little more time!&rdquo;</em> at the dispatch prompt so you can
+            return to Aerith with the Cute and Cool parts for <strong>Midgar Full of Flowers</strong>.
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {FLOWER_WAGON_PARTS.map((p) => (

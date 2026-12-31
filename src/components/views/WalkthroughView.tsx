@@ -22,6 +22,7 @@ interface WalkthroughViewProps {
 const ENEMY_SPOILER_ALIASES: Record<string, string> = {
   'Angeal Penance': 'Ch. 5 Boss',
   Sephiroth: 'Ch. 8 Reactor Boss',
+  Hollander: 'Ch. 9 Gongaga Boss',
   'Genesis Avatar': 'Ch. 10 Final Boss (Phase 1)',
   'Genesis (Finale)': 'Ch. 10 Final Boss (Phase 2)',
 };

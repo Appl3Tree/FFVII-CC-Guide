@@ -104,7 +104,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     npcAndLocation: 'Researcher — Shinra HQ, SOLDIER Floor Materia Room',
     firstAvailable: 'Ch. 2',
     cutoff: 'End of Ch. 7 (Midgar PONR)',
-    rewardNote: 'Hand in all 6 Mako Stones to unlock Master Mako Stone Miner trophy.',
+    rewardNote: 'Return to the researcher with the six stones: SPR → Esuna, VIT → Poison, MAG → Silence, HP → Silence Blade, ATK → Gravity, LCK → Regen. Turn in all six before leaving Midgar for Master Mako Stone Miner.',
   },
   {
     id: 'mmiss-7-1-1',
@@ -203,7 +203,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     npcAndLocation: 'Talk 3x to Spy #3 (Male Shinra Employee exiting Shinra HQ Entrance 2F elevator)',
     firstAvailable: 'Ch. 5',
     cutoff: 'End of Ch. 7 (Midgar PONR)',
-    rewardNote: 'Strict fixed spy order #3 of 6. Walk around upper floor if not yet spawned.',
+    rewardNote: 'After spy #2, approach the 2F elevators and back away toward the stairs to make the employee emerge.',
   },
   {
     id: 'mmiss-4-3-4',

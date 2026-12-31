@@ -347,7 +347,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 2 — Banora Village Airstrike',
-    tip: "Examine all 5 glowing spots BEFORE entering the factory, then after Slicin' SOLDIER grab all 5 items and reach Angeal's house within the 45-second countdown.",
+    tip: "Examine all 5 glowing spots BEFORE entering the factory, then slice 10/10 shells (Slicin' SOLDIER) to secure the maximum 45-second Reunion countdown (60s PSP), grab all 5 items, and enter Angeal's house before 0:00.",
   },
   {
     id: 'trophy-30-everyones-hero',
@@ -383,7 +383,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 4 — Hojo Laboratory',
-    tip: 'Press confirm at exact 5s/0s on the countdown timer inside Hojo Lab. Retry immediately if you miss 100%.',
+    tip: 'Countdown shows 5->4->3 then hides numbers; press confirm at exact 0s (5.0s elapsed) inside Hojo Lab. Animation delay does not hurt—retry freely on the spot until 100% / 100 SP hits.',
   },
   {
     id: 'trophy-33-of-significant-worth',
@@ -467,7 +467,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 10 — Banora Underground before Final Door',
-    tip: 'Inspect all 4 LOVELESS gravestones in Depths of Judgement and defeat all 5 crystal stalactite monsters in Lake of Oblivion.',
+    tip: 'Read four LOVELESS tablets: Prologue in the Depths of Judgment, Act I at the lake entrance, Act II in Howling Fang, Act III at Portal of Severance. Defeat the five spring encounters at Lake of Oblivion to open the north bridge.',
   },
   {
     id: 'trophy-40-slicin-soldier',
@@ -491,7 +491,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'End of Ch. 7 (do 3x in Ch. 4 for Good Match For Aerith!)',
-    tip: 'At Sector 5 Market Shopping Paradise, pour exact drops matching the vendor cue. Hit 3 perfect blends in a row in Ch. 4 for +15 Aerith affection!',
+    tip: 'Blend one perfect perfume at Shopping Paradise for Master Blender. In Chapter 4, each perfect blend also gives +5 affection; three perfect blends can add the 15 points needed after a 60-point wallet hunt.',
   },
   {
     id: 'trophy-42-bingo',
@@ -515,7 +515,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'End of Chapter 7 (Sector 5 Slums Market — Item World)',
-    tip: 'NOT the Hard Mode trophy! Collect all 20 dropped materia in under 14 seconds using a tight clockwise sweep.',
+    tip: 'In Reunion, collect all 20 materia and return to the clerk in under 14 seconds. Go counter-clockwise: south from the start, east past the save point, and west in a zigzag across the north edge. PSP’s top reward takes 23 seconds or less; PSP has no trophy.',
   },
   {
     id: 'trophy-44-shinras-squats-champion',
@@ -563,7 +563,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 9 — Nibelheim Outskirts Sniper Trail',
-    tip: 'Clear all 8 sniper vantage points without letting any Gun Bull Head escape. Upgrade rifle attack power early from chests/kills and save between spots.',
+    tip: 'Clear all eight rifles at 0 FLED, including avoiding escapes in field battles. Farm KILL points after Rifle 3 in Reunion (before it in PSP) to upgrade. There is no mid-trail save point; reload before the first rifle if a target escapes.',
   },
   {
     id: 'trophy-48-waterfall-chaser',
@@ -575,7 +575,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 9 — Gongaga Hills',
-    tip: 'Trigger at least 7 random battles in Gongaga Hills BEFORE approaching the waterfall so the full wave spawns, then catch 10/10 chests (dodging monsters) to earn Goblin Punch!',
+    tip: 'Win at least 7 random battles in Gongaga Hills BEFORE heading for the exit, then catch 10/10 chests in Reunion (10+ of 11 max in PSP; repeating Center -> 2 Monsters -> Far-Left -> Far-Right pattern) for Goblin Punch!',
   },
   {
     id: 'trophy-49-good-match-for-aerith',
@@ -587,7 +587,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: true,
     missable: true,
     cutoff: 'Chapter 4 — Sector 5 Slums Market',
-    tip: 'Reach 80+ hidden affection points before speaking to Bruno: pick polite dialogue, get 3x perfect perfume (+15), win Bingo!, achieve Godlike speed, and return the boy wallet.',
+    tip: 'Reach 75 affection before exiting south to Bruno: talk to all three clerks (+30), wait for the girl ten times (+10), give the boy five Potions (+10), and choose to buy the medicine (+10). Add three perfect blends, or two blends and the top materia pickup reward (+15).',
   },
   {
     id: 'trophy-50-divine-rule-broken',
