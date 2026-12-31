@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { SYNC_STATUS_LABELS } from '../../data/guideMeta';
 import {
   MAX_IMPORT_BYTES,
   MAX_NOTES_LENGTH,
@@ -73,7 +74,7 @@ export function NotesView({
     a.download = `ff7-cc-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg({ kind: 'ok', text: 'Exported JSON backup cleanly.' });
+    setStatusMsg({ kind: 'ok', text: 'Backup file downloaded.' });
   };
 
   const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -81,7 +82,7 @@ export function NotesView({
     e.target.value = '';
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
-      setStatusMsg({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      setStatusMsg({ kind: 'err', text: 'That backup file is too large to load.' });
       return;
     }
     try {
@@ -94,7 +95,7 @@ export function NotesView({
       onImportState(result.state);
       setStatusMsg({
         kind: 'ok',
-        text: `Imported ${Object.keys(result.state.checked).length} checked items and notes safely.`,
+        text: 'Your checklist and notes were restored from the backup file.',
       });
     } catch {
       setStatusMsg({ kind: 'err', text: 'Could not read the selected file.' });
@@ -107,10 +108,10 @@ export function NotesView({
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              Personal Companion Scratchpad
+              Saved on this device
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              SOLDIER Log &amp; Materia Fusion Notes
+              Your Notes
             </h1>
           </div>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
@@ -118,8 +119,8 @@ export function NotesView({
           </span>
         </div>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          Track Buster Sword Proficiency %, missing DMW character memories, Shinra Manor safe
-          digits, or your Minerva stat caps. Saved automatically to local storage &amp; cloud sync.
+          Write down anything you want to remember, like where you left off or what you still need
+          to do. Your notes save automatically on this device.
         </p>
         <textarea
           value={draftNotes}
@@ -127,8 +128,8 @@ export function NotesView({
           onBlur={handleNotesBlur}
           rows={14}
           maxLength={MAX_NOTES_LENGTH}
-          placeholder="Example:&#10;- Ch. 6: Spoke to Cissnei via (!) elevator before Junon Airport&#10;- Ch. 7 PONR: All 5 Fan Clubs, 6 Wutai Spies, 3 Flower Wagons, 16 Midgar missions unlocked!&#10;- Ch. 10 Save Slot 2: Minerva prep (99,999 HP, 255 VIT/SPR, Costly Punch + Mug)"
-          aria-label="Personal SOLDIER Log notes"
+          placeholder="Example: I saved before the next boss. Check the side path before moving on."
+          aria-label="Your notes"
           className="cc-input mt-3 w-full rounded-xl p-3.5 font-mono text-xs leading-relaxed"
         />
       </section>
@@ -136,10 +137,10 @@ export function NotesView({
       <section className="space-y-4">
         <div className="cc-card rounded-2xl p-5">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Cloud Sync &amp; JSON Backup
+            Cloud Account &amp; Backups
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Sync status: <strong className="font-mono uppercase">{syncStatus}</strong>
+            <strong>{SYNC_STATUS_LABELS[syncStatus]}</strong>
           </p>
           <div className="mt-4 space-y-2.5">
             <button
@@ -147,14 +148,14 @@ export function NotesView({
               onClick={onOpenAuth}
               className="btn-primary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Manage Cloud Sync Account
+              Manage Cloud Account
             </button>
             <button
               type="button"
               onClick={handleExport}
               className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Export JSON Backup
+              Save Backup File
             </button>
             <input
               ref={fileInputRef}
@@ -168,7 +169,7 @@ export function NotesView({
               onClick={() => fileInputRef.current?.click()}
               className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Import JSON Backup
+              Load Backup File
             </button>
           </div>
           {statusMsg && (
@@ -187,10 +188,10 @@ export function NotesView({
 
         <div className="cc-card rounded-2xl p-5">
           <h2 className="font-display text-base font-bold text-[var(--accent-shinra)]">
-            Reset Local Progress
+            Clear Your Checklist and Notes
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Clears all checked milestones and notes while keeping your theme and edition settings.
+            This clears your checkmarks and notes but keeps your theme and game edition settings.
           </p>
           {!confirmReset ? (
             <button

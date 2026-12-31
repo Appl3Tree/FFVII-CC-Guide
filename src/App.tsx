@@ -47,7 +47,7 @@ const PONR_GATES = [
   },
   {
     id: 'gate-midgar-ponr',
-    label: 'Ch. 7 Midgar PONR Sweep & 3 Wagons',
+    label: 'Finish all three wagons and the Midgar checklist (Ch. 7)',
     requiredIds: ['cut-ch7-midgar-ponr'],
   },
   {
@@ -207,7 +207,7 @@ export function App() {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate font-display text-xs font-bold leading-tight text-[var(--ink-primary)] sm:text-base">
-                    <span className="sm:hidden">Crisis Core Reunion</span>
+                    <span className="sm:hidden">Crisis Core</span>
                     <span className="hidden sm:inline">{GUIDE_TITLE}</span>
                   </p>
                   <p className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
@@ -289,7 +289,7 @@ export function App() {
                 onClick={() => setAuthOpen(true)}
                 className="btn-primary rounded-xl px-3 py-2 text-xs font-semibold"
               >
-                {guide.user ? 'Synced' : 'Sync'}
+                Cloud account
               </button>
             </div>
           </div>
@@ -386,7 +386,7 @@ export function App() {
           <Suspense
             fallback={
               <div className="cc-card rounded-2xl p-8 text-center font-mono text-xs text-[var(--ink-muted)]">
-                Loading SOLDIER reference module…
+                Loading guide…
               </div>
             }
           >
@@ -461,7 +461,7 @@ export function App() {
             <div className="space-y-4 overflow-y-auto">
               <div className="flex items-center justify-between">
                 <span className="font-display text-base font-bold text-[var(--ink-primary)]">
-                  SOLDIER Menu
+                  Guide Menu
                 </span>
                 <button
                   ref={mobileCloseBtnRef}

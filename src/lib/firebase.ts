@@ -112,7 +112,7 @@ export function mapAuthError(err: unknown): string {
     case 'auth/network-request-failed':
       return 'Network unavailable. Your progress stays safely saved on this device.';
     default:
-      return 'Authentication request could not be completed. Your local progress is safe.';
+      return 'Could not complete that account action. Your progress is still saved on this device.';
   }
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
+import { SYNC_STATUS_LABELS } from '../../data/guideMeta';
 import {
   isFirebaseConfigured,
   mapAuthError,
@@ -140,10 +141,10 @@ export function AuthSyncModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              Cloud Progress Sync
+              Cloud Account
             </p>
             <h2 id="auth-modal-title" className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              {user ? 'Synced SOLDIER Account' : 'Sign In to Sync Across Devices'}
+              {user ? 'Your Cloud Account' : isFirebaseConfigured ? 'Sign In to Save Across Devices' : 'Back Up Your Progress'}
             </h2>
           </div>
           <button
@@ -151,7 +152,7 @@ export function AuthSyncModal({
             type="button"
             onClick={onClose}
             className="btn-ghost rounded-lg px-2.5 py-1 text-sm"
-            aria-label="Close account modal"
+            aria-label="Close cloud account"
           >
             ✕
           </button>
@@ -159,11 +160,10 @@ export function AuthSyncModal({
 
         {!isFirebaseConfigured ? (
           <div className="mt-4 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-sm text-[var(--ink-secondary)]">
-            <p className="font-semibold text-[var(--ink-primary)]">Offline Local-Only Mode Active</p>
+            <p className="font-semibold text-[var(--ink-primary)]">Saved on this device</p>
             <p>
-              Cloud sync is not enabled on this deployment. Your checklist progress, edition
-              settings, and notes save automatically on this device, and you can export or import
-              JSON backups anytime in the <strong>SOLDIER Log</strong> tab.
+              A cloud account isn’t available here. Your checklist, settings, and notes still save
+              on this device. Open <strong>Notes</strong> to save or load a backup file.
             </p>
           </div>
         ) : user ? (
@@ -171,10 +171,10 @@ export function AuthSyncModal({
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-sm">
               <p className="text-xs uppercase tracking-wider text-[var(--ink-muted)]">Signed in as</p>
               <p className="mt-0.5 font-mono text-sm font-semibold text-[var(--ink-primary)]">
-                {user.email ?? user.displayName ?? 'Synced Player'}
+                {user.email ?? user.displayName ?? 'Player'}
               </p>
               <p className="mt-2 text-xs text-[var(--ink-secondary)]">
-                Cloud sync status: <strong className="uppercase">{syncStatus}</strong>
+                <strong>{SYNC_STATUS_LABELS[syncStatus]}</strong>
               </p>
               {syncError && <p className="mt-2 text-xs text-[var(--accent-shinra)]">{syncError}</p>}
             </div>
@@ -288,7 +288,7 @@ export function AuthSyncModal({
                   : mode === 'signin'
                     ? 'Sign In with Email'
                     : mode === 'signup'
-                      ? 'Create Synced Account'
+                      ? 'Create Account'
                       : 'Send Password Reset Email'}
               </button>
             </form>

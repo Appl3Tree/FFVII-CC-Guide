@@ -45,6 +45,7 @@ export function WalkthroughView({
   const [expandedShops, setExpandedShops] = useState<Record<string, boolean>>({});
   const [bestiaryMap, setBestiaryMap] = useState<Record<string, BestiaryEntry> | null>(null);
   const [loadingBestiary, setLoadingBestiary] = useState(false);
+  const isReunion = editionMode === 'reunion-hd';
 
   const visibleStops = useMemo(() => {
     return WALKTHROUGH_STOPS.filter((stop) => {
@@ -106,10 +107,10 @@ export function WalkthroughView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              Side-by-Side 100% Companion
+              {isReunion ? 'Prologue and Chapters 1–10' : 'PSP Chapters 1–11'}
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Prologue &amp; Chapters 1–10 Walkthrough (Inline Bosses, Shops &amp; Cutoffs)
+              Story Walkthrough
             </h1>
           </div>
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
@@ -119,9 +120,16 @@ export function WalkthroughView({
               onChange={(e) => onSetShowOnlyMissables(e.target.checked)}
               className="accent-[var(--accent-buster)]"
             />
-            <span>Missable / PONR Stops Only</span>
+            <span>Only Show Stops with Missables</span>
           </label>
         </div>
+
+        {!isReunion && (
+          <p className="mt-2 text-xs text-[var(--ink-secondary)]">
+            The PSP original has no trophies. You can still follow the same side quests and collect
+            their in-game rewards.
+          </p>
+        )}
 
         <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter walkthrough by chapter">
           <button
@@ -158,10 +166,11 @@ export function WalkthroughView({
         {visibleStops.map((stop) => {
           const isDone = checked[stop.id] === true;
           const displayTitle = spoilerSafe && stop.spoilerTitle ? stop.spoilerTitle : stop.title;
-          const edNote =
-            editionMode === 'reunion-hd'
-              ? stop.editionDelta?.reunionHd
-              : stop.editionDelta?.psp2007;
+          const edNote = isReunion ? stop.editionDelta?.reunionHd : stop.editionDelta?.psp2007;
+          const hpNote = isReunion ? stop.boss?.hpNote : stop.boss?.pspHpNote ?? stop.boss?.hpNote;
+          const chapterLabel = isReunion
+            ? stop.chapterLabel
+            : CHAPTER_META.find((chapter) => chapter.id === stop.chapterId)?.pspNumber;
 
           return (
             <article
@@ -182,7 +191,7 @@ export function WalkthroughView({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold text-[var(--accent-mako)]">
-                      STOP {stop.order} · {stop.chapterLabel}
+                      Stop {stop.order} · {chapterLabel}
                     </span>
                     <span className="rounded-md bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]">
                       {stop.area}
@@ -197,7 +206,7 @@ export function WalkthroughView({
               {stop.cutoffWarning && (
                 <div className="cc-callout-danger mt-3 rounded-xl px-3.5 py-2.5 text-xs text-[var(--ink-primary)]">
                   <strong className="font-mono uppercase tracking-wider text-[var(--accent-shinra)]">
-                    Point of No Return / Permanent Missable:{' '}
+                    Before you move on:{' '}
                   </strong>
                   <SpoilerText text={stop.cutoffWarning} spoilerSafe={spoilerSafe} />
                 </div>
@@ -206,7 +215,7 @@ export function WalkthroughView({
               {edNote && (
                 <div className="cc-callout-mako mt-3 rounded-xl px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
                   <strong className="font-mono uppercase text-[var(--accent-mako)]">
-                    {editionMode === 'reunion-hd' ? 'Reunion HD Note: ' : 'PSP 2007 Note: '}
+                    {isReunion ? 'Reunion: ' : 'PSP: '}
                   </strong>
                   <SpoilerText text={edNote} spoilerSafe={spoilerSafe} />
                 </div>
@@ -217,11 +226,14 @@ export function WalkthroughView({
               </p>
 
               <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-[var(--ink-primary)]">
-                {stop.steps.map((step, i) => (
-                  <li key={i} className="leading-relaxed">
-                    <SpoilerText text={step} spoilerSafe={spoilerSafe} />
-                  </li>
-                ))}
+                {stop.steps.map((step, i) => {
+                  const text = typeof step === 'string' ? step : isReunion ? step.reunionHd : step.psp2007;
+                  return text && (
+                    <li key={i} className="leading-relaxed">
+                      <SpoilerText text={text} spoilerSafe={spoilerSafe} />
+                    </li>
+                  );
+                })}
               </ol>
 
               {stop.pickups.length > 0 && (
@@ -283,19 +295,23 @@ export function WalkthroughView({
                         stop.boss.name
                       )}
                     </h3>
-                    <span className="font-mono text-[11px] font-semibold text-[var(--accent-buster)]">
-                      <SpoilerText text={stop.boss.hpNote} spoilerSafe={spoilerSafe} />
-                    </span>
+                    {hpNote && (
+                      <span className="font-mono text-[11px] font-semibold text-[var(--accent-buster)]">
+                        <SpoilerText text={hpNote} spoilerSafe={spoilerSafe} />
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-2 grid gap-2 text-xs text-[var(--ink-secondary)] sm:grid-cols-2">
+                  <div className="mt-2 space-y-1 text-xs text-[var(--ink-secondary)]">
                     <p>
                       <strong className="text-[var(--ink-primary)]">Weaknesses:</strong>{' '}
                       {stop.boss.weaknesses}
                     </p>
-                    <p>
-                      <strong className="text-[var(--ink-primary)]">Ability Gauge / Interrupt:</strong>{' '}
-                      {stop.boss.abilityGaugeTip}
-                    </p>
+                    {isReunion && stop.boss.abilityGaugeTip && (
+                      <p>
+                        <strong className="text-[var(--ink-primary)]">Ability Gauge:</strong>{' '}
+                        {stop.boss.abilityGaugeTip}
+                      </p>
+                    )}
                   </div>
                   <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[var(--ink-primary)]">
                     {stop.boss.strategy.map((line, i) => (
@@ -313,7 +329,7 @@ export function WalkthroughView({
               {stop.inlineEnemies.length > 0 && (
                 <div className="mt-4">
                   <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Inline Area Bosses &amp; Enemies (Click to Inspect Tactics &amp; Steals)
+                    Enemies in This Area
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {stop.inlineEnemies.map((enemyName) => {
@@ -360,7 +376,7 @@ export function WalkthroughView({
                         >
                           {!entry ? (
                             <p className="text-[var(--ink-muted)]">
-                              {loadingBestiary ? 'Loading Bestiary data…' : `No entry for ${enemyName}.`}
+                              {loadingBestiary ? 'Loading enemy details…' : 'Enemy details are unavailable.'}
                             </p>
                           ) : (
                             <div className="space-y-1">
@@ -400,7 +416,7 @@ export function WalkthroughView({
                     aria-expanded={Boolean(expandedShops[stop.id])}
                     className="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold"
                   >
-                    {expandedShops[stop.id] ? 'Hide' : 'Show'} Inline Shops Unlocked Here (
+                    {expandedShops[stop.id] ? 'Hide' : 'Show'} Shops Unlocked Here (
                     {stop.inlineShops.length})
                   </button>
                   {expandedShops[stop.id] && (

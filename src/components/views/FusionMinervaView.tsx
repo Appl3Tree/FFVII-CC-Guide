@@ -36,22 +36,23 @@ export function FusionMinervaView({
     <div className="space-y-5">
       <div className="cc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-          Endgame Build Workshop &amp; Superboss Strategy
+          Materia and Gear for the Hardest Fights
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Materia Fusion, +999% HP / 255 Stat Maxing &amp; Minerva (M9-6-6)
+          Materia Fusion and Minerva
         </h1>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          Fuse your target materia with <strong>Libra</strong> + stat items to preserve the skill
-          while capping <strong>+999% HP</strong> and <strong>+100 VIT / SPR / ATK / MAG</strong>.
-          Press Left on D-pad in the item picker to add items ×10!
+          Choose the materia you want to keep, then add <strong>Libra</strong> and items that raise
+          its stat bonus. A single materia can reach <strong>+999% HP</strong> or{' '}
+          <strong>+100 VIT, SPR, ATK, or MAG</strong>; check the preview before confirming. Press
+          left on the directional pad to add items ten at a time.
         </p>
       </div>
 
       {/* Materia Fusion Recipes */}
       <section className="cc-card rounded-2xl p-5">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          Verified Endgame Materia Fusion Recipes ({FUSION_RECIPES.length})
+          Materia Fusion Recipes ({FUSION_RECIPES.length})
         </h2>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {FUSION_RECIPES.map((r) => (
@@ -72,7 +73,7 @@ export function FusionMinervaView({
                 Recipe: {r.recipe}
               </p>
               <p className="mt-1 text-[var(--ink-secondary)]">
-                <strong>Direct Source:</strong> {r.altSource}
+                <strong>Where Else to Get It:</strong> {r.altSource}
               </p>
             </article>
           ))}
@@ -96,10 +97,10 @@ export function FusionMinervaView({
               </p>
               <p className="mt-1 font-bold text-[var(--ink-primary)]">{st.fusionItem}</p>
               <p className="mt-1 text-[var(--ink-secondary)]">
-                <strong>Best Farm:</strong> {st.bestFarm}
+                <strong>Where to Get It:</strong> {st.bestFarm}
               </p>
               <p className="mt-1 text-[11px] text-[var(--accent-mako)]">
-                <strong>SP Shortcut:</strong> {st.shortcutMateria}
+                <strong>Fusion Tip:</strong> {st.shortcutMateria}
               </p>
             </div>
           ))}

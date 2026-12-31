@@ -47,20 +47,17 @@ export function HubView({
                 SOLDIER 1st Class 100% Companion
               </span>
               <span className="cc-badge-lifestream rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
-                {ed.shortLabel} · 300 Missions · 51 Trophies
+                {ed.shortLabel} · 300 Missions{editionMode === 'reunion-hd' && ' · 51 Trophies'}
               </span>
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl md:text-4xl">
               Crisis Core –Final Fantasy VII– Reunion
             </h1>
             <p className="text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Single-playthrough Platinum &amp; 100% roadmap across{' '}
-              <strong>Prologue + Chapters 1–10</strong> with inline boss Ability Gauge strategies,
-              all <strong>5 Fan Clubs</strong>, <strong>6 Wutai Spies</strong>,{' '}
-              <strong>7 Wonders of Nibelheim</strong>, <strong>3 Flower Wagons</strong>,{' '}
-              <strong>300 Missions</strong>, <strong>18 DMW Images</strong>,{' '}
-              <strong>4 Genji Pieces</strong>, <strong>Materia Fusion</strong>, and{' '}
-              <strong>Minerva</strong>.
+              Follow the story from the opening fight to the final boss, with tips for tough battles
+              and warnings before you pass a reward you can’t go back for. If you want to see
+              everything in one playthrough, use the checklists for fan clubs, spies, the Seven
+              Wonders, flower wagons, and all 300 missions.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button
@@ -68,7 +65,7 @@ export function HubView({
                 onClick={() => onNavigate('walkthrough', resumeStop.id)}
                 className="btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold"
               >
-                {matchedStop ? `Resume: ${matchedStop.chapterLabel}` : 'Start Prologue'}
+                {matchedStop ? 'Resume Walkthrough' : 'Start Walkthrough'}
               </button>
               <button
                 type="button"
@@ -90,7 +87,7 @@ export function HubView({
           <div className="cc-card w-full shrink-0 rounded-2xl p-5 lg:w-72">
             <div className="flex items-baseline justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                Overall 100% Progress
+                Overall Progress
               </span>
               <span className="font-mono text-2xl font-bold text-[var(--accent-mako)]">
                 {progress.percent}%
@@ -99,11 +96,11 @@ export function HubView({
             <progress
               value={progress.percent}
               max={100}
-              aria-label={`Overall 100% completion progress: ${progress.percent}%`}
+              aria-label={`Overall progress: ${progress.percent}%`}
               className="cc-progress mt-2 h-2.5 w-full"
             />
             <p className="mt-2 font-mono text-xs text-[var(--ink-secondary)]">
-              {progress.completed} / {progress.total} tracked milestones
+              {progress.completed} of {progress.total} items checked
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
               <div>
@@ -113,7 +110,7 @@ export function HubView({
                 </p>
               </div>
               <div>
-                <p className="text-[var(--ink-muted)]">PONR Gates</p>
+                <p className="text-[var(--ink-muted)]">Cutoff Goals</p>
                 <p className="font-mono font-bold text-[var(--accent-lifestream)]">
                   {satisfiedGates}/{gates.length}
                 </p>
@@ -127,7 +124,7 @@ export function HubView({
       <section className="grid gap-4 lg:grid-cols-3">
         <div className="cc-card rounded-2xl p-5 lg:col-span-2">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-            Active Edition Lens
+            Game Edition
           </p>
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
             Reunion HD (2022) vs. Original PSP (2007)
@@ -157,22 +154,17 @@ export function HubView({
               );
             })}
           </div>
-          <div className="mt-3 grid gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3 text-xs text-[var(--ink-secondary)] sm:grid-cols-2">
-            <div>
-              <strong className="text-[var(--ink-primary)]">Buster Sword:</strong> {ed.busterSword}
-            </div>
-            <div>
-              <strong className="text-[var(--ink-primary)]">Minerva HP:</strong> {ed.minervaHardHp}
-            </div>
-          </div>
+          <p className="mt-3 text-xs text-[var(--ink-secondary)]">
+            Choose the version you’re playing to see its chapter numbers and tips.
+          </p>
         </div>
 
         <div className="cc-card rounded-2xl p-5">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-buster)]">
-            Guide Focus &amp; PONR Readiness
+            What to Show
           </p>
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Playstyle Mode
+            Choose Your Route
           </h2>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {(['completionist', 'story'] as GuideMode[]).map((gm) => (
@@ -187,17 +179,17 @@ export function HubView({
                     : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
                 }`}
               >
-                {gm === 'completionist' ? '100% Platinum' : 'Story + Zero Missables'}
+                {gm === 'completionist' ? 'Full Walkthrough' : 'Story & Missables'}
               </button>
             ))}
           </div>
           <div className="mt-4 space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              Midgar Ch. 7 &amp; Endgame Gates
+              What to Finish Before Leaving
             </p>
             {gates.map((gate) => (
               <div key={gate.id} className="flex items-center justify-between gap-2 text-xs">
-                <span className="truncate text-[var(--ink-secondary)]">
+                <span className="text-[var(--ink-secondary)]">
                   <SpoilerText text={gate.label} spoilerSafe={spoilerSafe} />
                 </span>
                 <span
@@ -205,7 +197,7 @@ export function HubView({
                     gate.satisfied ? 'text-[var(--accent-lifestream)]' : 'text-[var(--accent-buster)]'
                   }`}
                 >
-                  {gate.satisfied ? 'SECURED' : 'PENDING'}
+                  {gate.satisfied ? 'Done' : 'To do'}
                 </span>
               </div>
             ))}
@@ -218,14 +210,14 @@ export function HubView({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              Chapter-by-Chapter Telemetry
+              Chapter Progress
             </p>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Story Arcs ({ed.chapterLabeling})
+              {ed.chapterLabeling}
             </h2>
           </div>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            Click any Chapter to open its walkthrough
+            Select a chapter to open its walkthrough
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

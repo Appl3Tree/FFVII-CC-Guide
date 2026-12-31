@@ -4,10 +4,10 @@ export function MissionsUnlockTreeSchematic() {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-            Verified 300-Mission Dependency Schematic
+            How Missions Unlock
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            Midgar Missable Unlocks → Genji Gear → Minerva → Heike Soul (100%)
+            Midgar Unlocks, Key Gear, Minerva, and 100% Completion
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
@@ -42,7 +42,7 @@ export function MissionsUnlockTreeSchematic() {
         {[
           { y: 42, code: 'M1-2-1..6 · M7-1-1..6', sub: 'LOVELESS Capt. & Briefing 3rd → Cute Parts', col: 'var(--accent-shinra)' },
           { y: 108, code: 'M2-1-1..6 · M8-2-1..6', sub: '6 Monster NPCs + Materia Room 6 Stones', col: 'var(--accent-shinra)' },
-          { y: 174, code: 'M4-3-1..6 (6 Wutai Spies)', sub: 'Sequential ×3 talks → Walnut Wood + 2 Shops', col: 'var(--accent-shinra)' },
+          { y: 174, code: 'M4-3-1..6 (6 Wutai Spies)', sub: 'Sequential ×3 talks → Walnut Wood + Happy Turtle', col: 'var(--accent-shinra)' },
           { y: 240, code: 'M6-2-1..6 (City Exec)', sub: 'Shinra Lobby → Sector 8/5/6 Shops (3 Shops!)', col: 'var(--accent-shinra)' },
         ].map((box, i) => (
           <g key={i}>
@@ -61,7 +61,7 @@ export function MissionsUnlockTreeSchematic() {
         {/* Col 2: Power Milestones */}
         {[
           { y: 42, code: 'M7-2-2 & M7-2-5 · Slots 3 & 4', sub: 'Unlock 3rd & 4th Accessory Slots early!', col: 'var(--accent-mako)' },
-          { y: 108, code: 'M7-3-6 & M7-4-6 · Limit Breaks', sub: 'Adaman Bangle (BHPL) & Brutal (BDL)', col: 'var(--accent-mako)' },
+          { y: 108, code: 'M7-3-6 & M7-4-6 · Break Limits', sub: 'Adaman Bangle (99,999 HP) & Brutal (99,999 DMG)', col: 'var(--accent-mako)' },
           { y: 174, code: 'M3-1-3 / M6-1-5 → M10 Secrets', sub: 'Kactuar & Tonberry → M10-1/10-2 DMW', col: 'var(--accent-buster)' },
           { y: 240, code: 'M7-6-6 · Magic Pot (Genji Shield)', sub: 'Gil Toss → Costly Punch → 99,999 → Octaslash', col: 'var(--accent-buster)' },
         ].map((box, i) => (
@@ -81,7 +81,7 @@ export function MissionsUnlockTreeSchematic() {
         {/* Col 3: M9-M10 Endgame */}
         {[
           { y: 42, code: 'M9-5-4 · Network Shop Shade', sub: 'Genji Helm (1M) · Dualcast · Costly Punch', col: 'var(--accent-lifestream)' },
-          { y: 108, code: 'M9-6-2 & M9-6-4 · BiS Loot', sub: 'Super Ribbon · Holy Tonberry · Genji Glove', col: 'var(--accent-lifestream)' },
+          { y: 108, code: 'M9-6-2 & M9-6-4 · Top Endgame Gear', sub: 'Super Ribbon · Holy Tonberry · Genji Glove', col: 'var(--accent-lifestream)' },
           { y: 174, code: 'M9-6-6 · Minerva Superboss', sub: '10M Normal / 77.7M Hard → Divine Slayer', col: 'var(--accent-shinra)' },
           { y: 240, code: '300/300 Missions → Heike Soul', sub: 'Reopen Missions Menu → Trophy + Heike Soul', col: 'var(--accent-buster)' },
         ].map((box, i) => (

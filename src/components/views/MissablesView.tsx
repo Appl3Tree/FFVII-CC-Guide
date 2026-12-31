@@ -49,11 +49,14 @@ export function MissablesView({
     <div className="space-y-5">
       <div className="cc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-shinra)]">
-          Zero-Missable Single-Playthrough Ledger
+          One-Playthrough Checklist
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Cutoffs, 5 Fan Clubs, 6 Wutai Spies, 7 Wonders, 3 Wagons &amp; Mail
+          Missable Quests and Rewards
         </h1>
+        <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+          Chapter numbers are for Reunion unless marked PSP. On PSP, add one to the Reunion number.
+        </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
             { id: 'cutoffs', label: `Major Cutoffs (${MISSABLE_CUTOFFS.filter((c) => checked[c.id]).length}/${MISSABLE_CUTOFFS.length})` },
@@ -116,7 +119,7 @@ export function MissablesView({
                     <strong className="text-[var(--accent-shinra)]">Cutoff:</strong> {m.cutoffPoint}
                   </p>
                   <p className="text-[var(--ink-secondary)]">
-                    <strong className="text-[var(--ink-primary)]">Consequence:</strong>{' '}
+                    <strong className="text-[var(--ink-primary)]">What you’ll miss:</strong>{' '}
                     <SpoilerText text={m.consequence} spoilerSafe={spoilerSafe} />
                   </p>
                   <ul className="list-disc space-y-1 pl-4 text-[var(--ink-primary)]">
@@ -136,12 +139,12 @@ export function MissablesView({
       {section === 'fan-clubs' && (
         <div className="space-y-4">
           <div className="cc-callout-buster rounded-xl p-4 text-xs text-[var(--ink-primary)]">
-            <strong>Fan Club Savior (Chapter 7 before leaving Midgar):</strong> (1) Talk to Red
-            Leather Genesis Fan in Sector 8 Fountain → suggest merging with a richer club → (2) Talk
-            to LOVELESS Study Group Fan on LOVELESS Ave → (3) Return to Fountain to confirm merge →
-            (4) Talk to boy looking for mother in Sector 8 Fountain → (5) Find mother at Sector 1
-            Train Station &amp; choose <em>&ldquo;A mother without honor is a monster&rdquo;</em> →
-            (6) Return to Fountain to pop <strong>Fan Club Savior</strong>!
+            <strong>Fan Club Savior:</strong> Do both tasks before leaving Midgar in Reunion Chapter 7
+            (PSP Chapter 8).
+            <ol className="mt-2 list-decimal space-y-1 pl-4">
+              <li>Tell the Red Leather fan at Sector 8 Fountain, &ldquo;Merge with a rich fan club!&rdquo; Talk to the LOVELESS Study Group fan in the alley on LOVELESS Avenue, then return to Red Leather to confirm the merger.</li>
+              <li>Talk to the boy looking for his mother at the fountain. Find her in Sector 1 Train Station and choose &ldquo;A mother without honor is nothing but a monster.&rdquo; Return to the fountain and talk to them together.</li>
+            </ol>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {FAN_CLUBS.map((fc) => (
@@ -176,11 +179,11 @@ export function MissablesView({
       {section === 'spies' && (
         <div className="cc-card rounded-2xl p-5">
           <p className="mb-3 text-xs text-[var(--ink-secondary)]">
-            Speak to the <strong>SOLDIER 2nd Class on LOVELESS Avenue</strong> (Ch. 5–7) first, then
-            talk to each spy <strong>3 times in a row in strict order #1 → #6</strong>. Unlocks
-            Missions <strong>M4-3-1 through M4-3-6</strong>, <strong>The Happy Turtle</strong> &amp;{' '}
-            <strong>Sector 7 Shop</strong>, <strong>Walnut Wood</strong> (Cute Wagon), and{' '}
-            <strong>Wutai&apos;s Nemesis</strong>!
+            Start by talking to the <strong>SOLDIER 2nd Class on LOVELESS Avenue</strong> in Reunion
+            Chapters 5–7 (PSP Chapters 6–8). Work down this list in order and speak to each spy{' '}
+            <strong>three times</strong>. Catching all six earns Walnut Wood for the Cute Wagon and
+            Wutai’s Nemesis. The spies unlock missions M4-3-1 through M4-3-6, and clearing M4-3-6
+            unlocks The Happy Turtle shop. You don’t have to finish a mission to catch the next spy.
           </p>
           <div className="grid gap-3 md:grid-cols-2">
             {WUTAI_SPIES.map((spy) => (
@@ -237,10 +240,10 @@ export function MissablesView({
       {section === 'wagons' && (
         <div className="cc-card rounded-2xl p-5">
           <p className="mb-3 text-xs text-[var(--ink-secondary)]">
-            Build all <strong>3 Flower Wagons</strong> (Basic, Cute, Cool) in{' '}
-            <strong>Chapter 7 before leaving Midgar</strong>. After building the Basic wagon, pick{' '}
-            <em>&ldquo;Wait, I need a little more time!&rdquo;</em> at the dispatch prompt so you can
-            return to Aerith with the Cute and Cool parts for <strong>Midgar Full of Flowers</strong>.
+            Build the Basic, Cute, and Cool wagons in Reunion Chapter 7 (PSP Chapter 8), before you
+            leave Midgar. After the Basic wagon, tell Kunsel,{' '}
+            <em>&ldquo;Wait, I need a little more time!&rdquo;</em> Take the Cute and Cool parts back
+            to Aerith at the church and talk to her for each wagon to earn <strong>Midgar Full of Flowers</strong>.
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {FLOWER_WAGON_PARTS.map((p) => (

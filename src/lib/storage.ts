@@ -249,35 +249,35 @@ export function parseBackupJson(
     return { ok: false, error: 'Backup file is empty.' };
   }
   if (new TextEncoder().encode(text).length > MAX_IMPORT_BYTES) {
-    return { ok: false, error: 'Backup file exceeds the 512 KiB safety limit.' };
+    return { ok: false, error: 'That backup file is too large to load.' };
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(text, (key, value) => (FORBIDDEN_KEYS.has(key) ? undefined : value));
   } catch {
-    return { ok: false, error: 'File is not valid JSON.' };
+    return { ok: false, error: 'That file is not a valid backup. Choose a backup file saved from this guide.' };
   }
 
   if (!isPlainRecord(parsed)) {
-    return { ok: false, error: 'Backup must be a JSON object.' };
+    return { ok: false, error: 'That file is not a valid backup. Choose a backup file saved from this guide.' };
   }
 
   if ('guideSlug' in parsed && typeof parsed.guideSlug === 'string' && parsed.guideSlug !== GUIDE_SLUG) {
     return {
       ok: false,
-      error: `This backup belongs to guide "${parsed.guideSlug}", not "${GUIDE_SLUG}".`,
+      error: 'That backup belongs to a different guide. Choose a Crisis Core backup file.',
     };
   }
 
   const candidate = isPlainRecord(parsed.state) ? parsed.state : parsed;
   if (!('checked' in candidate) && !('preferences' in candidate) && !('notes' in candidate)) {
-    return { ok: false, error: 'Backup JSON is missing guide progress fields.' };
+    return { ok: false, error: 'That backup file is missing your guide progress.' };
   }
 
   const sanitized = sanitizeGuideState(candidate, allowedIds);
   if (!sanitized) {
-    return { ok: false, error: 'Backup data did not pass schema validation.' };
+    return { ok: false, error: 'That backup file could not be loaded. Try an earlier backup.' };
   }
 
   return { ok: true, state: { ...sanitized, updatedAt: Date.now() } };

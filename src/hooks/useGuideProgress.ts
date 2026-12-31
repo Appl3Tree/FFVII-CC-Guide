@@ -94,7 +94,7 @@ export function useGuideProgress() {
       } catch {
         if (authSeqRef.current !== pushSeq) return;
         setSyncStatus('error');
-        setSyncError('Cloud sync paused — progress remains saved locally.');
+        setSyncError('Could not save to your cloud account. Your progress is still saved on this device.');
       }
     }, 650);
   }, []);
@@ -190,7 +190,7 @@ export function useGuideProgress() {
           stateRef.current = baseLocal;
           setState(baseLocal);
           setSyncStatus('error');
-          setSyncError('Could not reach cloud save — running in local mode.');
+          setSyncError('Could not reach your cloud account. Your progress is still saved on this device.');
         }
       }
     });
@@ -227,7 +227,7 @@ export function useGuideProgress() {
           setSyncError(null);
         } catch {
           setSyncStatus('error');
-          setSyncError('Resolved locally; cloud push will retry on next edit.');
+          setSyncError('Your choice was saved on this device. We’ll try saving it to your cloud account again when you make a change.');
         }
       }
     },

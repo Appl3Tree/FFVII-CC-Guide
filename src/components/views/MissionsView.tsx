@@ -44,15 +44,16 @@ export function MissionsView({
     <div className="space-y-5">
       <div className="cc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-          300 Missions (M1–M10) → Heike Soul &amp; Mission Completionist
+          All 300 Missions
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Missable Midgar Unlocks, 10 Categories &amp; Key Milestones
+          Mission Guide
         </h1>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          Accept all <strong>16 Midgar NPC Mission Unlocks</strong> before leaving Midgar at the end
-          of <strong>Chapter 7</strong>. Remember: NG+ resets Mission % to 0%, and at 100% you must{' '}
-          <strong>reopen the Missions menu</strong> to claim <strong>Heike Soul</strong>!
+          Unlock all <strong>16 missable missions</strong> before leaving Midgar at the end of
+          Reunion Chapter 7 (PSP Chapter 8). New Game+ resets mission progress to 0%. When you finish
+          all 300, reopen the Missions menu to claim <strong>Heike Soul</strong>. Chapter numbers
+          are for Reunion unless marked PSP. On PSP, add one to the Reunion number.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
@@ -100,7 +101,7 @@ export function MissionsView({
                   </span>
                 </div>
                 <p className="text-[var(--ink-secondary)]">
-                  <strong>NPC ({m.firstAvailable}):</strong> {m.npcAndLocation}
+                  <strong>From {m.firstAvailable}:</strong> {m.npcAndLocation}
                 </p>
                 <p className="font-mono text-[11px] text-[var(--accent-lifestream)]">{m.rewardNote}</p>
               </div>

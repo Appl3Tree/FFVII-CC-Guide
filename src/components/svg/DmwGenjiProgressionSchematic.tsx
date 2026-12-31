@@ -14,14 +14,14 @@ export function DmwGenjiProgressionSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-            Verified Endgame Power Pillars
+            Endgame Overview
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            18-Image DMW 100% · 4 Genji Pieces · Buster Sword Proficiency
+            {isReunion ? '18 DMW Images, 4 Genji Pieces, and Buster Sword' : '18 DMW Images and 4 Genji Pieces'}
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-          {isReunion ? 'Reunion HD: Skippable DMW + Battle Stance' : 'PSP 2007: Unskippable DMW (No Battle Stance)'}
+          {isReunion ? 'Reunion: Skippable DMW and Battle Stance' : 'PSP: Fullscreen DMW and No Battle Stance'}
         </span>
       </div>
 
@@ -85,7 +85,7 @@ export function DmwGenjiProgressionSchematic({
           Genji Shield (Barrier · Absorb All · Null)
         </text>
         <text x="348" y="168" className="svg-sub" fontSize="10.2">
-          M7-6-6 Magic Pot: Gil→Costly→99,999→Octa
+          M7-6-6 Magic Pot: Gil Toss, Costly, 99,999, Octaslash
         </text>
         <text x="348" y="192" className="svg-label" fontSize="11" fontWeight="700">
           Genji Glove (99,999 DMG · Auto-Crit)
@@ -109,16 +109,16 @@ export function DmwGenjiProgressionSchematic({
               +0.25% Strong · +0.25% Command · +0.07% Guard
             </text>
             <text x="662" y="118" fill="var(--accent-mako)" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              0% → Guard · Strong Attack · Necrosmose
+              Start: Guard, Strong Attack, Necrosmose
             </text>
             <text x="662" y="144" fill="var(--accent-buster)" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              ~14–25% → Damage Limit Break (99,999)
+              Damage Limit Break: Up to 99,999
             </text>
             <text x="662" y="170" fill="var(--accent-lifestream)" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              ~47% → Barrier Piercing (Stance Attacks)
+              Pierce and Break Physical Barriers
             </text>
             <text x="662" y="206" className="svg-sub" fontSize="9.4">
-              Cap: 95% (carries to NG+). Boosts Assault Twister+!
+              Progress carries over to New Game+.
             </text>
           </>
         ) : (

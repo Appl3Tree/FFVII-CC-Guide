@@ -10,7 +10,7 @@ export const TROPHIES: TrophyEntry[] = [
     gamerscore: 100,
     secret: false,
     missable: false,
-    cutoff: 'Meta — unlocks after earning all other 50 trophies/achievements',
+    cutoff: 'Unlocks automatically after earning all 50 other trophies or achievements',
     tip: 'Present on PS4, PS5, Steam (51 achievements) AND Xbox (51 achievements totaling 1,000G)! Keep manual chapter saves—there is NO Chapter Select.',
   },
   {
@@ -191,7 +191,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Before entering Ch. 10 Final Door',
-    tip: 'Equip Brutal (M7-4-6) or Genji Glove (M9-6-4) — or unlock Buster Sword Proficiency Damage Limit Break (~14–25%) — and hit any foe with Costly Punch.',
+    tip: 'Equip Brutal (M7-4-6) or Genji Glove (M9-6-4), then land a 99,999-damage Costly Punch. If you’ve unlocked Damage Limit Break on the Buster Sword, you can land the hit from Battle Stance without those accessories.',
   },
   {
     id: 'trophy-17-limit-break-collector',
@@ -214,8 +214,8 @@ export const TROPHIES: TrophyEntry[] = [
     gamerscore: 35,
     secret: false,
     missable: true,
-    cutoff: 'Ch. 8 Phoenix + Ch. 9 QMC+ shop + Ch. 10 Final Door',
-    tip: 'Trigger each Summon/Chocobo once, view all 6 memories for 6 main characters + 2 for Genesis, then manually open the DMW menu to claim Genji Armor and this trophy.',
+    cutoff: 'Get Phoenix in Chapter 8, then finish before the final door',
+    tip: 'Use each Summon and Chocobo Mode Limit Break once and see all six memories for each main character and both for Genesis. Reopen the DMW menu for Genji Armor and this trophy. The Chapter 9 Research Dept. QMC+ shop sells Materia that speeds up the memory rolls, but it isn’t required.',
   },
   {
     id: 'trophy-19-missions-25',
@@ -275,7 +275,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'HIGHLY MISSABLE — Ch. 5–7 Midgar NPC chains + Ch. 9 Gongaga QMC+ chest',
-    tip: 'Unlock all 16 shops. Watch for the 3 missable chains: Wutai Spies (Happy Turtle & Sector 7), City Planning Exec (Sectors 8/5/6), and Ch. 9 Gongaga Outskirts chest (Research Dept. QMC+).',
+    tip: 'Unlock all 16 shops. Watch for the 3 missable sources: Wutai Spies (The Happy Turtle in M4-3-6), City Planning Executive (Sector 8, 5, and 6 shops in M6-2), and the Ch. 9 Gongaga Outskirts chest (Research Dept. QMC+).',
   },
   {
     id: 'trophy-24-mail-completionist',
@@ -334,7 +334,7 @@ export const TROPHIES: TrophyEntry[] = [
     gamerscore: 10,
     secret: false,
     missable: true,
-    cutoff: 'End of Chapter 7 (Midgar PONR)',
+    cutoff: 'End of Chapter 7 (Midgar Cutoff)',
     tip: 'Talk to the Researcher in the SOLDIER Floor Materia Room (Ch. 2–7), clear M8-2-1 through M8-2-6, and hand in all 6 Mako Stones before leaving Midgar.',
   },
   {
@@ -383,7 +383,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 4 — Hojo Laboratory',
-    tip: 'Countdown shows 5->4->3 then hides numbers; press confirm at exact 0s (5.0s elapsed) inside Hojo Lab. Animation delay does not hurt—retry freely on the spot until 100% / 100 SP hits.',
+    tip: 'The countdown shows 5, 4, 3 and then hides the numbers. Press confirm right at 0 seconds (5.0 seconds total) inside Hojo’s Lab. The animation afterward does not count against you, and you can retry on the spot until you hit 100% and 100 SP.',
   },
   {
     id: 'trophy-33-of-significant-worth',
@@ -419,7 +419,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'End of Chapter 7 (available Ch. 5–7)',
-    tip: 'Start with the SOLDIER 2nd Class on LOVELESS Ave, then speak 3x to each of the 6 spies in strict fixed order -> unlocks M4-3-1..6 and Walnut Wood.',
+    tip: 'Start with the SOLDIER 2nd Class on LOVELESS Avenue, then speak 3 times to each of the 6 spies in strict order to unlock M4-3-1 through M4-3-6 and Walnut Wood.',
   },
   {
     id: 'trophy-36-fan-club-savior',
@@ -430,8 +430,8 @@ export const TROPHIES: TrophyEntry[] = [
     gamerscore: 10,
     secret: false,
     missable: true,
-    cutoff: 'End of Chapter 7 (Midgar PONR)',
-    tip: 'Merge Red Leather (Fountain) with LOVELESS Study Group (LOVELESS Ave), then reunite the Fountain boy with his mother at Sector 1 Station by choosing "A mother without honor is a monster".',
+    cutoff: 'End of Chapter 7 (Midgar Cutoff)',
+    tip: 'Merge Red Leather (Fountain) with LOVELESS Study Group (LOVELESS Avenue), then reunite the fountain boy with his mother at Sector 1 Station by choosing "A mother without honor is nothing but a monster."',
   },
   {
     id: 'trophy-37-midgar-full-of-flowers',
@@ -442,7 +442,7 @@ export const TROPHIES: TrophyEntry[] = [
     gamerscore: 35,
     secret: true,
     missable: true,
-    cutoff: 'End of Chapter 7 (Midgar PONR)',
+    cutoff: 'End of Chapter 7 (Midgar Cutoff)',
     tip: 'Build all 3 wagons (Basic, Cute, Cool) in Ch. 7. Select "Wait, I need a little more time!" after completing the Basic wagon so you can turn in Cute and Cool parts!',
   },
   {
@@ -575,7 +575,7 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: true,
     cutoff: 'Chapter 9 — Gongaga Hills',
-    tip: 'Win at least 7 random battles in Gongaga Hills BEFORE heading for the exit, then catch 10/10 chests in Reunion (10+ of 11 max in PSP; repeating Center -> 2 Monsters -> Far-Left -> Far-Right pattern) for Goblin Punch!',
+    tip: 'Win at least 7 random battles in Gongaga Hills before heading for the exit, then catch 10 of 10 chests in Reunion (or at least 10 of 11 on PSP) using the repeating Center, Dodge 2 Monsters, Far-Left, Far-Right pattern for Goblin Punch.',
   },
   {
     id: 'trophy-49-good-match-for-aerith',
@@ -611,6 +611,6 @@ export const TROPHIES: TrophyEntry[] = [
     secret: false,
     missable: false,
     cutoff: 'Switch to Hard Mode BEFORE entering the Ch. 10 Final Door!',
-    tip: 'Verified Reunion shortcut: play the whole game and 300 Missions on Normal, save before the Ch. 10 Final Door, switch Options -> Gameplay Settings -> Difficulty = Hard, and defeat [[SPOILER:the Ch. 10 Final Boss|Genesis Avatar + Genesis (Finale)]]!',
+    tip: 'In Reunion, you can play the story and all 300 missions on Normal. Save before the final door in Chapter 10, set Options > Gameplay Settings > Difficulty to Hard, and defeat [[SPOILER:the Ch. 10 Final Boss|Genesis Avatar + Genesis (Finale)]].',
   },
 ];

@@ -40,7 +40,7 @@ export function SyncConflictModal({
     conflict.localState.preferences.guideMode !== conflict.cloudState.preferences.guideMode;
   const spoilerDiffers =
     conflict.localState.preferences.spoilerSafe !== conflict.cloudState.preferences.spoilerSafe;
-  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'Not timestamped');
+  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'Date not saved');
 
   return (
     <div
@@ -51,13 +51,13 @@ export function SyncConflictModal({
     >
       <div className="cc-card w-full max-w-2xl rounded-2xl p-6 shadow-2xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-buster)]">
-          Sync Conflict Detected
+          Cloud Account
         </p>
         <h2 id="conflict-modal-title" className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Reconcile Your Crisis Core Reunion Progress
+          Choose Which Progress to Keep
         </h2>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-          This device and your cloud save have differing checked milestones, notes, or settings.
+          The copy on this device and the copy in your cloud account differ. Keep one copy, or combine your progress from both.
         </p>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -89,11 +89,11 @@ export function SyncConflictModal({
               </p>
             )}
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
-              Unique locally ({conflict.onlyLocalIds.length}):
+              Checked only on this device ({conflict.onlyLocalIds.length}):
             </p>
             <ul className="mt-1.5 max-h-36 space-y-1 overflow-y-auto text-xs text-[var(--ink-secondary)]">
               {conflict.onlyLocalIds.length === 0 ? (
-                <li className="italic text-[var(--ink-muted)]">No unique local items</li>
+                <li className="italic text-[var(--ink-muted)]">None</li>
               ) : (
                 conflict.onlyLocalIds.slice(0, 12).map((id) => (
                   <li key={id} className="truncate">
@@ -135,11 +135,11 @@ export function SyncConflictModal({
               </p>
             )}
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
-              Unique in cloud ({conflict.onlyCloudIds.length}):
+              Checked only in your cloud account ({conflict.onlyCloudIds.length}):
             </p>
             <ul className="mt-1.5 max-h-36 space-y-1 overflow-y-auto text-xs text-[var(--ink-secondary)]">
               {conflict.onlyCloudIds.length === 0 ? (
-                <li className="italic text-[var(--ink-muted)]">No unique cloud items</li>
+                <li className="italic text-[var(--ink-muted)]">None</li>
               ) : (
                 conflict.onlyCloudIds.slice(0, 12).map((id) => (
                   <li key={id} className="truncate">
@@ -160,14 +160,14 @@ export function SyncConflictModal({
             onClick={() => onResolve('local')}
             className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold"
           >
-            Keep Local
+            Keep This Device’s Copy
           </button>
           <button
             type="button"
             onClick={() => onResolve('cloud')}
             className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold"
           >
-            Keep Cloud
+            Keep Cloud Copy
           </button>
           <button
             ref={mergeBtnRef}
@@ -175,7 +175,7 @@ export function SyncConflictModal({
             onClick={() => onResolve('merge')}
             className="btn-primary rounded-xl px-4 py-2 text-sm font-semibold"
           >
-            Merge Both (Recommended)
+            Combine Both (Recommended)
           </button>
         </div>
       </div>

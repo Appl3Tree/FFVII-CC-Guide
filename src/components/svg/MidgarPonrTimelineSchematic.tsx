@@ -29,9 +29,9 @@ export function MidgarPonrTimelineSchematic({
     { id: 'ch2', title: isPsp ? 'Ch. 3 (PSP)' : 'Ch. 2 · Banora', sub: '3 Fan Clubs · M1-2 / M8-2', badge: '10 Shells · 5 Items', x: 245, y: 50, w: 205, accent: 'var(--accent-mako)' },
     { id: 'ch3', title: isPsp ? 'Ch. 4–5 (PSP)' : 'Ch. 3–4 · Slums', sub: '5 Rescues · Perfume · Lab', badge: '6 Cell Keys · Godlike', x: 472, y: 50, w: 205, accent: 'var(--accent-lifestream)' },
     { id: 'ch5', title: isPsp ? 'Ch. 6–7 (PSP)' : 'Ch. 5–6 · Junon', sub: ch5Tag, badge: '6 Spies · Cissnei (!)', x: 699, y: 50, w: 243, accent: 'var(--accent-buster)' },
-    { id: 'ch7', title: isPsp ? 'Ch. 8 · MIDGAR PONR' : 'Ch. 7 · MIDGAR PONR', sub: 'Zack Club · Fan Club Savior · 3 Wagons', badge: 'ALL 16 MIDGAR MISSIONS!', x: 18, y: 176, w: 300, accent: 'var(--accent-shinra)' },
+    { id: 'ch7', title: isPsp ? 'Ch. 8 · Midgar Cutoff' : 'Ch. 7 · Midgar Cutoff', sub: 'Zack Club · Fan Club Savior · 3 Wagons', badge: 'ALL 16 MIDGAR MISSIONS!', x: 18, y: 176, w: 300, accent: 'var(--accent-shinra)' },
     { id: 'ch8', title: isPsp ? 'Ch. 9–10 (PSP)' : 'Ch. 8–9 · Nibel & Gongaga', sub: ch8Tag, badge: 'Phoenix DMW · QMC+ Shop', x: 342, y: 176, w: 288, accent: 'var(--accent-buster)' },
-    { id: 'ch10', title: isPsp ? 'Ch. 11 · Final Door' : 'Ch. 10 · Final Door Save', sub: '300 Missions · 100% DMW · Minerva', badge: isPsp ? 'No Chapter Select' : 'Hard Switch → Legend!', x: 654, y: 176, w: 288, accent: 'var(--accent-lifestream)' },
+    { id: 'ch10', title: isPsp ? 'Ch. 11 · Final Door' : 'Ch. 10 · Final Door Save', sub: '300 Missions · 100% DMW · Minerva', badge: isPsp ? 'No Chapter Select' : 'Set Hard for SOLDIER of Legend', x: 654, y: 176, w: 288, accent: 'var(--accent-lifestream)' },
   ];
 
   return (
@@ -39,14 +39,14 @@ export function MidgarPonrTimelineSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-            Verified Cutoff &amp; Point-of-No-Return Schematic
+            Story Cutoffs
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            Midgar Ch. 7 Point of No Return → Final Door Save Architecture
+            {isPsp ? 'Chapter 8 Midgar Cutoff to the Final Save Point' : 'Chapter 7 Midgar Cutoff to the Final Save Point'}
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-          No Chapter Select · NG+ Resets Mission %
+          No Chapter Select · New Game+ Resets Mission Progress
         </span>
       </div>
 
@@ -55,7 +55,7 @@ export function MidgarPonrTimelineSchematic({
         viewBox="0 0 960 282"
         className="h-auto min-w-[680px] w-full"
         role="group"
-        aria-label="Interactive Crisis Core chapter cutoff timeline highlighting the End of Chapter 7 Midgar Point of No Return and Chapter 10 Final Door Save"
+        aria-label="Story cutoff timeline, from early Midgar to the final save point"
       >
         <defs>
           <marker id="cc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -64,10 +64,10 @@ export function MidgarPonrTimelineSchematic({
         </defs>
 
         <text x="18" y="28" className="svg-title" fontSize="12">
-          ROW 1: EARLY MIDGAR, WUTAI, BANORA, MODEOHEIM &amp; JUNON (OPEN THROUGH CH. 7)
+          EARLY CHAPTERS: CHECK EACH AREA’S CUTOFF BEFORE YOU LEAVE
         </text>
         <text x="190" y="160" className="svg-title" fontSize="12">
-          ROW 2: HARD CUTOFFS — CH. 7 MIDGAR DEPARTURE → NIBELHEIM / GONGAGA → CH. 10 FINAL SAVE
+          {isPsp ? 'ROW 2: CUTOFFS — CH. 8 MIDGAR DEPARTURE → NIBELHEIM / GONGAGA → CH. 11 FINAL SAVE' : 'ROW 2: CUTOFFS — CH. 7 MIDGAR DEPARTURE → NIBELHEIM / GONGAGA → CH. 10 FINAL SAVE'}
         </text>
 
         {/* Row 1 connectors */}

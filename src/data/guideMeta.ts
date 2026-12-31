@@ -1,4 +1,4 @@
-import type { ChapterId, EditionMode, NavTabId } from '../types/guide';
+import type { ChapterId, EditionMode, NavTabId, SyncStatus } from '../types/guide';
 
 export const GUIDE_SLUG = 'ff7-cc';
 export const GUIDE_TITLE = 'Crisis Core –Final Fantasy VII– Reunion';
@@ -7,6 +7,15 @@ export const GUIDE_SUBTITLE = 'SOLDIER 1st Class 100% Companion — Reunion HD &
 export const STORAGE_KEY = 'ff7ccGuide.state.v2';
 export const THEME_STORAGE_KEY = 'ff7ccGuide.theme';
 export const COMPANION_STORAGE_KEY = 'ff-guides:companion:ff7-cc';
+
+export const SYNC_STATUS_LABELS: Record<SyncStatus, string> = {
+  'local-only': 'Saved on this device',
+  idle: 'Waiting to sync',
+  syncing: 'Saving to your cloud account…',
+  synced: 'Saved to your cloud account',
+  conflict: 'Choose which progress to keep',
+  error: 'Could not save to your cloud account',
+};
 
 export const CHAPTER_META: {
   id: ChapterId;
@@ -24,7 +33,7 @@ export const CHAPTER_META: {
   { id: 'ch4', order: 4, label: 'Ch. 4: Where Did Everyone Go?', shortLabel: 'Ch. 4', pspNumber: 'PSP Ch. 5', location: 'Sector 5 Slums → Hojo Lab' },
   { id: 'ch5', order: 5, label: 'Ch. 5: Protect Your SOLDIER Honor', shortLabel: 'Ch. 5', pspNumber: 'PSP Ch. 6', location: 'Midgar → Modeoheim' },
   { id: 'ch6', order: 6, label: 'Ch. 6: Did Genesis Really Die?', shortLabel: 'Ch. 6', pspNumber: 'PSP Ch. 7', location: 'Junon Perimeter & Airport' },
-  { id: 'ch7', order: 7, label: 'Ch. 7: I May Abandon Shinra', shortLabel: 'Ch. 7 (PONR)', pspNumber: 'PSP Ch. 8', location: 'Midgar — FINAL PONR!', ponrFlag: 'MIDGAR POINT OF NO RETURN' },
+  { id: 'ch7', order: 7, label: 'Ch. 7: I May Abandon Shinra', shortLabel: 'Ch. 7', pspNumber: 'PSP Ch. 8', location: 'Last Visit to Midgar', ponrFlag: 'Midgar Point of No Return' },
   { id: 'ch8', order: 8, label: "Ch. 8: I'll Come Visit", shortLabel: 'Ch. 8', pspNumber: 'PSP Ch. 9', location: 'Nibelheim & Mt. Nibel' },
   { id: 'ch9', order: 9, label: "Ch. 9: We'll All Be Heroes", shortLabel: 'Ch. 9', pspNumber: 'PSP Ch. 10', location: 'Shinra Manor → Gongaga' },
   { id: 'ch10', order: 10, label: 'Ch. 10: Thanks to You, Zack', shortLabel: 'Ch. 10', pspNumber: 'PSP Ch. 11', location: 'Banora Underground & Finale', ponrFlag: 'FINAL DOOR SAVE POINT' },
@@ -37,9 +46,6 @@ export const EDITION_META: Record<
     shortLabel: string;
     platforms: string;
     chapterLabeling: string;
-    busterSword: string;
-    minervaHardHp: string;
-    combatSummary: string;
   }
 > = {
   'reunion-hd': {
@@ -47,18 +53,12 @@ export const EDITION_META: Record<
     shortLabel: 'Reunion HD',
     platforms: 'PC / Steam · PS5 / PS4 · Switch · Xbox',
     chapterLabeling: 'Prologue + Chapters 1–10',
-    busterSword: 'Battle Stance & Proficiency (0%→95%): Break Damage Limit & Barrier Pierce',
-    minervaHardHp: '10M Normal / 77,777,777 Hard (Steal reset on abort)',
-    combatSummary: 'Stored Limit Breaks, skippable DMW, Boss Ability Power Gauge interrupt',
   },
   'psp-2007': {
     label: 'PSP Original (2007)',
     shortLabel: 'PSP 2007',
     platforms: 'PlayStation Portable (Original / Int’l)',
     chapterLabeling: 'Chapters 1–11 (Prologue = Ch. 1)',
-    busterSword: 'Standard melee only (no Battle Stance or Proficiency)',
-    minervaHardHp: '10M Normal / 20,000,000 Hard (Abort keeps 99× Phoenix Down)',
-    combatSummary: 'Fullscreen unskippable DMW, auto-firing Limits, uninterruptible boss ultimates',
   },
 };
 
@@ -68,13 +68,13 @@ export const NAV_TABS: {
   shortLabel: string;
   description: string;
 }[] = [
-  { id: 'hub', label: 'SOLDIER Hub', shortLabel: 'Hub', description: 'Progress telemetry, Edition Lens & Ch. 7 PONR readiness' },
-  { id: 'walkthrough', label: 'Ch. 1–10 Walkthrough', shortLabel: 'Walkthrough', description: 'Prologue through Ch. 10 with inline enemies, shops & boss tactics' },
+  { id: 'hub', label: 'SOLDIER Hub', shortLabel: 'Hub', description: 'Pick your edition, see your progress, and check what to finish before leaving Midgar' },
+  { id: 'walkthrough', label: 'Walkthrough', shortLabel: 'Walkthrough', description: 'Follow the story with boss tips, shops, and missable rewards in order' },
   { id: 'missables', label: 'Missables & Clubs', shortLabel: 'Missables', description: 'Cutoffs, 5 Fan Clubs, 6 Wutai Spies, 7 Wonders, 3 Wagons & Mail' },
   { id: 'missions', label: '300 Missions', shortLabel: 'Missions', description: 'M1–M10 tracker, 16 Midgar missable unlocks & milestone missions' },
-  { id: 'dmw-genji', label: 'DMW & Genji', shortLabel: 'DMW', description: '18 DMW images, 100% memory rules, 4 Genji pieces & Buster Sword' },
-  { id: 'fusion-minerva', label: 'Fusion & Minerva', shortLabel: 'Minerva', description: 'Materia Fusion, +999% HP / 255 stat maxing & Minerva / Hard Mode' },
-  { id: 'codex', label: 'Bestiary & Shops', shortLabel: 'Codex', description: 'Boss & rare enemy tactics + all 16 Shops & verified prices' },
+  { id: 'dmw-genji', label: 'Battle Reels & Gear', shortLabel: 'Battle Reels', description: 'Find all 18 Digital Mind Wave images, learn how memories work, and get all four Genji pieces' },
+  { id: 'fusion-minerva', label: 'Fusion & Boss Prep', shortLabel: 'Fusion', description: 'Materia Fusion recipes, gear and stat tips, and a guide to Minerva' },
+  { id: 'codex', label: 'Bestiary & Shops', shortLabel: 'Bestiary', description: 'Boss and rare enemy tips, plus all 16 shops and their prices' },
   { id: 'trophies', label: '51 Trophies', shortLabel: 'Trophies', description: 'All 51 PS4/PS5 Trophies & Steam/Xbox 1,000G Achievements' },
-  { id: 'notes', label: 'SOLDIER Log', shortLabel: 'Log', description: 'Personal notes, JSON backup & Firebase Cloud Sync' },
+  { id: 'notes', label: 'Notes', shortLabel: 'Notes', description: 'Write notes, save or load a backup file, and manage your cloud account' },
 ];

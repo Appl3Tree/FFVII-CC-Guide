@@ -29,7 +29,7 @@ export type ChapterId =
 export type ContentTag =
   | 'Base Story'
   | 'Permanent Missable'
-  | 'Midgar PONR (Ch. 7)'
+  | 'Midgar Cutoff (Ch. 7)'
   | 'Missions / Postgame'
   | 'Hard Mode'
   | 'Reunion HD';
@@ -61,9 +61,10 @@ export interface WalkthroughPickup {
 export interface InlineBossGuide {
   name: string;
   spoilerAlias?: string;
-  hpNote: string;
+  hpNote?: string;
+  pspHpNote?: string;
   weaknesses: string;
-  abilityGaugeTip: string;
+  abilityGaugeTip?: string;
   strategy: string[];
   rewards: string;
   editionNote?: string;
@@ -91,7 +92,7 @@ export interface WalkthroughStop {
   };
   tags: ContentTag[];
   summary: string;
-  steps: string[];
+  steps: (string | { reunionHd: string; psp2007?: string })[];
   pickups: WalkthroughPickup[];
   inlineEnemies: string[];
   inlineShops?: InlineShopEntry[];

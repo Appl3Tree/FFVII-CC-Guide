@@ -77,10 +77,10 @@ export function CodexView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              On-Demand Reference Encyclopedia
+              Stats, Tactics, and Prices
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Boss &amp; Rare Bestiary ({BESTIARY_ENTRIES.length}) &amp; All 16 Shops
+              Bestiary and Shops
             </h1>
           </div>
           <div className="flex gap-2">

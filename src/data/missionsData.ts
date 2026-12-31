@@ -35,7 +35,7 @@ export const MISSION_CATEGORIES: MissionCategoryEntry[] = [
     name: 'To End the War with Wutai',
     subcategories: 'M4-1 to M4-5 (5 subcategories x 6 missions)',
     count: 30,
-    highlights: 'M4-2-6 Wutai Secret Shop (Quake & Aerial Drain); M4-3-1..6 Wutai Spies (missable Ch. 5–7) -> Happy Turtle & Sector 7 Shop.',
+    highlights: 'M4-2-6 unlocks Wutai Secret Shop (Quake & Aerial Drain) and M4-4 (Sector 7 Shop in M4-4-3); M4-3-1..6 Wutai Spies (missable Ch. 5–7) unlock The Happy Turtle.',
   },
   {
     id: 'mcat-m5',
@@ -94,7 +94,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Challenge from Security',
     npcAndLocation: 'Shinra Captain — Sector 8, LOVELESS Avenue',
     firstAvailable: 'Ch. 2',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Return to Captain after clearing M1-2-6 for Craftsman Monthly (Cute Wagon part).',
   },
   {
@@ -103,7 +103,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'SPR Mako Stone',
     npcAndLocation: 'Researcher — Shinra HQ, SOLDIER Floor Materia Room',
     firstAvailable: 'Ch. 2',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Return to the researcher with the six stones: SPR → Esuna, VIT → Poison, MAG → Silence, HP → Silence Blade, ATK → Gravity, LCK → Regen. Turn in all six before leaving Midgar for Master Mako Stone Miner.',
   },
   {
@@ -112,7 +112,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Freight Recall',
     npcAndLocation: 'SOLDIER 3rd Class — Shinra HQ, Briefing Room',
     firstAvailable: 'Ch. 3',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Speak again after clearing M7-1-6 for Premium Tires (Cute Wagon part).',
   },
   {
@@ -121,7 +121,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Beginnings',
     npcAndLocation: 'Man upstairs — Sector 8, Fountain Plaza',
     firstAvailable: 'Ch. 3',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Required prerequisite toward M2-1-6 and Mythril Tools.',
   },
   {
@@ -130,7 +130,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Approaching the Outskirts',
     npcAndLocation: 'Lady in gray dress — Sector 8, LOVELESS Avenue',
     firstAvailable: 'Ch. 3',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Required prerequisite toward M2-1-6 and Mythril Tools.',
   },
   {
@@ -139,7 +139,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Sightings in Sector 5',
     npcAndLocation: 'Girl / Kid — Sector 5 Slums, Market (after recovering wallet)',
     firstAvailable: 'Ch. 4',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Required prerequisite toward M2-1-6 and Mythril Tools.',
   },
   {
@@ -148,7 +148,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Defend the Slums',
     npcAndLocation: 'Girl / Kid — Sector 5 Slums, Street',
     firstAvailable: 'Ch. 4',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Required prerequisite toward M2-1-6 and Mythril Tools.',
   },
   {
@@ -157,7 +157,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Highway Closed',
     npcAndLocation: 'Shinra Trooper upstairs — Shinra Building Entrance (2F)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Required prerequisite toward M2-1-6 and Mythril Tools.',
   },
   {
@@ -166,7 +166,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Truth in the Wasteland',
     npcAndLocation: 'Researcher — Shinra HQ, Exhibit Room (after clearing M2-1-1 to M2-1-5)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Talk to Researcher again after clearing M2-1-6 for Mythril Tools (Cute Wagon part).',
   },
   {
@@ -175,7 +175,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Slum Development Plan 1',
     npcAndLocation: 'City Planning Executive — Shinra Building Entrance',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Unlocks Shop News mail sender plus Sector 8, Sector 5 & Sector 6 Shops!',
   },
   {
@@ -184,7 +184,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Defeat the Scout Units',
     npcAndLocation: 'Accept quest from SOLDIER 2nd Class (LOVELESS Ave), then talk 3x to Spy #1 (Man outside LOVELESS Theatre)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Strict fixed spy order #1 of 6.',
   },
   {
@@ -193,7 +193,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Obliterate Advance Elements',
     npcAndLocation: 'Talk 3x to Spy #2 (Shinra Trooper roaming Sector 5 Slums Market near save point)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Strict fixed spy order #2 of 6.',
   },
   {
@@ -202,7 +202,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Foes in the Wutai Base',
     npcAndLocation: 'Talk 3x to Spy #3 (Male Shinra Employee exiting Shinra HQ Entrance 2F elevator)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'After spy #2, approach the 2F elevators and back away toward the stairs to make the employee emerge.',
   },
   {
@@ -211,7 +211,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Mobile Units',
     npcAndLocation: 'Talk 3x to Spy #4 (Woman talking to a man upstairs at Sector 8 Fountain outside Sector 1 Station)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Strict fixed spy order #4 of 6.',
   },
   {
@@ -220,7 +220,7 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: "The Enemy's Stronghold",
     npcAndLocation: 'Talk 3x to Spy #5 (Shinra Employee standing in front of the Rocket Model in Shinra HQ Exhibit Room)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
     rewardNote: 'Strict fixed spy order #5 of 6.',
   },
   {
@@ -229,8 +229,8 @@ export const MISSABLE_MISSION_UNLOCKS: MissableMissionUnlock[] = [
     name: 'Stop the Assailants',
     npcAndLocation: 'Talk 3x to Spy #6 (Boy wearing a camouflage baseball cap in Sector 6 Slums Park)',
     firstAvailable: 'Ch. 5',
-    cutoff: 'End of Ch. 7 (Midgar PONR)',
-    rewardNote: "Unlocks Wutai's Nemesis trophy, Walnut Wood (Cute Wagon), Happy Turtle Shop & M4-4 Sector 7 Shop chain!",
+    cutoff: 'End of Ch. 7 (Midgar Cutoff)',
+    rewardNote: "Unlocks Wutai's Nemesis and Walnut Wood (Cute Wagon); clearing M4-3-6 unlocks The Happy Turtle shop.",
   },
 ];
 
@@ -241,7 +241,7 @@ export const MILESTONE_MISSIONS: MilestoneMissionEntry[] = [
     name: '1,000 Shinra Troopers',
     unlockRequirement: 'Clear M1-1-5',
     keyReward: 'Mug Materia',
-    tip: 'Use Assault Twister+ or Quake to sweep troop waves quickly; Mug is mandatory for endgame farming and Minerva.',
+    tip: 'Use Assault Twister+ or Quake to hit several troopers at once. Mug deals damage while stealing, which is useful for gathering Gil and stealing Phoenix Downs from Minerva.',
   },
   {
     id: 'mile-3-1-3',
@@ -270,10 +270,10 @@ export const MILESTONE_MISSIONS: MilestoneMissionEntry[] = [
   {
     id: 'mile-7-2-2-5',
     missionCode: 'M7-2-2 & M7-2-5',
-    name: 'Search and Destroy II / Operation: Mako Reactor 3',
-    unlockRequirement: 'Progress M7-2 chain',
-    keyReward: 'Keychain (3rd Slot) & Backpack (4th Accessory Slot)',
-    tip: 'Prioritize M7-2-2 and M7-2-5 as early as possible—four accessory slots transform every boss and mission build.',
+    name: 'Search and Destroy II / Operation: Mako Reactor III',
+    unlockRequirement: 'M7-2-1 opens in Reunion Chapter 4 (PSP Chapter 5). Clear each mission in order.',
+    keyReward: 'Keychain (3rd accessory slot) and Backpack (4th accessory slot)',
+    tip: 'Clear M7-2-1 for the Item Fusion Tome, M7-2-2 for your third slot, and M7-2-5 for your fourth. Extra slots let you equip protection without giving up as much damage.',
   },
   {
     id: 'mile-7-3-6',
@@ -297,7 +297,7 @@ export const MILESTONE_MISSIONS: MilestoneMissionEntry[] = [
     name: 'The Determined Recruiter',
     unlockRequirement: 'Clear M7-6-5',
     keyReward: 'Genji Shield (via Magic Pot)',
-    tip: 'Unlock Magic Pot DMW in M10-2-3 first! Then appease the M7-6-6 Magic Pot with Gil Toss -> Costly Punch -> 99,999 damage -> Octaslash.',
+    tip: 'Unlock Magic Pot DMW in M10-2-3 first. Then satisfy the M7-6-6 Magic Pot with Gil Toss, Costly Punch, a 99,999-damage hit, and Octaslash.',
   },
   {
     id: 'mile-8-5-6',
@@ -321,7 +321,7 @@ export const MILESTONE_MISSIONS: MilestoneMissionEntry[] = [
     name: 'The Lowest Tier',
     unlockRequirement: 'Clear M9-6-1',
     keyReward: 'Super Ribbon + Holy Tonberry Gold Rolling Pin x4 Gil farm',
-    tip: "Equip Mog's Amulet + Jeweled Ring + Mug to steal Gold Rolling Pin x4 from Holy Tonberry for millions of Gil.",
+    tip: "Equip Mog's Amulet and Jeweled Ring, then use Mug to steal four Gold Rolling Pins from Holy Tonberry. Sell them for 200,000 Gil total.",
   },
   {
     id: 'mile-9-6-4',
@@ -345,6 +345,6 @@ export const MILESTONE_MISSIONS: MilestoneMissionEntry[] = [
     name: 'Cactoid Secrets / Master Tonberry / Fun in the Sun!',
     unlockRequirement: 'M3-1-3 Kactuar, M6-1-5 Tonberry, and M3-2-2 clear',
     keyReward: 'Cactuar DMW, Tonberry DMW, easiest Magic Pot DMW & endgame fusion items',
-    tip: 'In M10-2-3, appease Magic Pot with Jump -> Fira -> Gravity -> Assault Twister (NOT Assault Twister+) for the Magic Pot DMW image.',
+    tip: 'In M10-2-3, satisfy Magic Pot with Jump, Fira, Gravity, and standard Assault Twister (not Assault Twister+) to earn the Magic Pot DMW image.',
   },
 ];

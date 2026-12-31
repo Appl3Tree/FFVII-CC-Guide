@@ -123,7 +123,7 @@ export function CommandPalette({
       className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center p-4 pt-16"
       role="dialog"
       aria-modal="true"
-      aria-label="Global guide search"
+      aria-label="Search the guide"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -143,7 +143,7 @@ export function CommandPalette({
             aria-autocomplete="list"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search Ch. 1–10, Fan Clubs, Wutai Spies, 7 Wonders, 300 Missions, DMW, Genji, Minerva…"
+            placeholder="Search chapters, enemies, items, or quests…"
             aria-label="Search Crisis Core Reunion guide"
             className="w-full rounded-lg bg-transparent px-1 py-0.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
           />
@@ -164,8 +164,7 @@ export function CommandPalette({
               aria-live="polite"
               className="px-4 py-8 text-center text-sm text-[var(--ink-muted)]"
             >
-              No matches for &ldquo;{query}&rdquo;. Try &ldquo;Minerva&rdquo;, &ldquo;Genji
-              Shield&rdquo;, &ldquo;Costly Punch&rdquo;, &ldquo;Wutai&rdquo;, or &ldquo;Phoenix&rdquo;.
+              No matches for &ldquo;{query}&rdquo;. Try &ldquo;Potion&rdquo;, &ldquo;Wutai&rdquo;, or &ldquo;Fan Clubs&rdquo;.
             </p>
           )}
           <ul
@@ -215,8 +214,8 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
           <span>
             {loadingExtended
-              ? 'Loading Missions, DMW, Fusion, Shops & Trophies index…'
-              : `${allDocs.length} indexed entries`}
+              ? 'Loading more guide entries…'
+              : `${allDocs.length} guide entries`}
           </span>
           <span className="font-mono">↑↓ navigate · Enter open</span>
         </div>

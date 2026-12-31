@@ -22,7 +22,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Immune: Stop)',
     stealAndDrop: 'Steal: Potion · Drop: Potion (x2 rare)',
     tactics:
-      'Two bulky Wutai bruisers fight simultaneously. Focus fire on one twin first to halve incoming attacks, dodge behind their overhead hammer slams for back-crits, and drain the Ability Gauge if they charge a slam.',
+      'Two bulky Wutai bruisers fight at the same time. They have high physical defense (27–28 VIT) but only 1 SPR, so cast Blizzard on one twin until it falls to stop their joint attack. Roll to the side when either draws a weapon back.',
   },
   {
     id: 'bestiary-ifrit',
@@ -33,7 +33,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Weak: Ice (200%) · Absorbs: Fire',
     stealAndDrop: 'No steal / Story clear reward',
     tactics:
-      'Equip a Fire Armlet or Fire Ring to nullify its flames and spam Blizzard or Blizzara. In Reunion, dump Ice spells into Ifrit when the Hellfire Ability Gauge appears to cut or cancel its ultimate completely.',
+      'Equip the Fire Armlet to halve fire damage. Cast Blizzard or Blizzara, sidestep Flame Shot, and heal before Hellfire lands.',
+    editionNote: 'In Reunion, casting Ice spells or a Limit Break while Hellfire charges drains its Ability Gauge to weaken or cancel the blast.',
   },
   {
     id: 'bestiary-guard-spider',
@@ -45,7 +46,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Weak: Thunder · Immune: Poison, Silence, Death, Stop, Stun, Gravity',
     stealAndDrop: 'Steal: Potion (Bulletproof Vest rare) · Drop: Potion (Hi-Potion rare; PSP story clear: Power Attack)',
     tactics:
-      'Rotates slowly—circle behind its chassis for 1–3 back-attack crits, then dodge out before piercing Robot Claw or EM Field fires. Dodge Spider Web as it drops so Stop cannot leave you open to Type-97 Cannon volleys; Thunder melts it.',
+      'Circle behind it and land one to three critical hits, then roll clear of Robot Claw or EM Field. Dodge Spider Web as it drops so Stop doesn’t leave you open to Type-97 Cannon. Thunder works well from a distance.',
   },
   {
     id: 'bestiary-bahamut',
@@ -56,7 +57,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None',
     stealAndDrop: 'Steal: Potion (Hi-Potion rare) · Drop: Potion (Force Bracelet rare) · 280 Gil',
     tactics:
-      'Guard or dodge its airborne Jump shockwave, flank behind for 3-hit back-crits, and fire Thunder or Blizzard whenever it perches on outer ledges to cast Lightning Bolt. Gravity-based Megaflare deals ~62.5% current HP (cannot KO outright)—break its Ability Gauge in Reunion and heal right after.',
+      'Guard or dodge its Jump shockwave, circle behind for 3-hit back attacks, and hit it with Thunder or Blizzard whenever it perches on the cliff edges to cast Lightning Bolt. Megaflare deals about 62.5% of your current HP and cannot knock you out on its own—heal right after.',
     editionNote: 'Reunion HD raised Bahamut HP from 8,740 (PSP) to 11,740 and added an interruptible Ability Gauge to Megaflare.',
   },
   {
@@ -69,7 +70,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Susceptible to Poison; Immune: Death, Stop, Zantetsuken)',
     stealAndDrop: 'Steal: Ether (Hi-Potion rare) · Drop: Potion (MAG Mako Stone rare; PSP story clear: Barrier)',
     tactics:
-      'Cast Barrier and Poison early, flank behind for continuous back-crits that flinch him, and watch for his Stun-inflicting Combo Attack and multi-hit Shotgun bursts. Top off HP before Scorcher fires—Barrier halves its 7-hit barrage.',
+      'Cast Barrier and Poison early. Attack from behind to land critical hits and make him flinch. Back off for Combo Attack, which can stun you, or Shotgun. Heal before Scorcher fires: Barrier halves damage from its seven hits.',
     editionNote: 'Reunion HD raised G Eraser HP from 8,400 (PSP) to 11,900.',
   },
   {
@@ -81,7 +82,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Pile: Ice (Reunion) · Cutter: Thunder (Reunion) · All immune: Gravity, ailments',
     stealAndDrop: 'Steal: Wrist Band (Power Wrist rare) · Drops: Power Wrist, Shinra Alpha, Chocobo Armlet',
     tactics:
-      'Keep Barrier up and equip Poison/Silence immunity (Star Pendant/White Cape or Crystal Gloves). Focus down Shot Machine first to stop VIT-piercing Missiles and Silence Gas, next Pile Machine (Gravity Partisan charge), then Cutter Machine (Stun Chainsaw & Poison Gas) from behind.',
+      'Cast Barrier and equip Star Pendant with White Cape, or Crystal Gloves, to block Poison and Silence. Take out Shot Machine first to stop its defense-piercing Missiles and Silence Gas. Roll sideways past Pile Machine’s Gravity Partisan charge. Save Cutter Machine for last and attack it from behind to avoid Stun Chainsaw and Poison Gas.',
     editionNote: 'PSP Normal HP was slightly lower: Pile 10,230, Cutter 9,800, Shot 8,780.',
   },
   {
@@ -94,7 +95,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Weak: Thunder (200%) · Halves: Fire, Ice · Immune: Gravity, Zantetsuken',
     stealAndDrop: 'Steal: X-Potion (100%) · Drop: Hi-Potion (Bronze Bangle rare)',
     tactics:
-      'Final opponent of Hojo VR Training for the First-Rate SOLDIER trophy. Its high VIT (150) and SPR (205) shrug off unboosted strikes, so exploit its 200% Thunder weakness with Thundara and flank from behind.',
+      'This is the last fight in Hojo’s training trials for First-Rate SOLDIER. Its 150 VIT and 205 SPR make most attacks weak. Cast Thundara for double damage and move behind it when attacking with your sword.',
   },
   {
     id: 'bestiary-g-warrior',
@@ -106,7 +107,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Magic and rear crits excel; Immune: Poison, Silence, Death, Stop)',
     stealAndDrop: 'Steal: Venom Shock (Mute Shock rare) · Drop: Wrist Band (Power Wrist rare; PSP story clear: Regen)',
     tactics:
-      'Final wave of the 4-part Sector 0 Highway gauntlet. Cast Barrier, dodge his Stun-inflicting Twin Kick (2nd hit) and Fira, and equip White Cape or Crystal Gloves if you rely on spells against Silence. Strike 2–3 times from behind, then roll out.',
+      'G Warrior appears in the fourth and final wave on Sector 0 Highway. Cast Barrier, dodge Fira and the second hit of Twin Kick (it causes Stun), and wear a White Cape or Crystal Gloves to prevent Silence. Strike two or three times from behind, then back away.',
   },
   {
     id: 'bestiary-bahamut-fury',
@@ -118,7 +119,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Halves: Fire, Ice, Thunder (Reunion) · Cannot be back-crit',
     stealAndDrop: 'Steal: Hi-Potion · Drop: Potion (Hi-Potion rare; PSP story clear: Thundara)',
     tactics:
-      'Bahamut Fury continuously turns to face Zack so back-crits do not trigger. Keep Regen and Barrier active, guard or dodge Hexafang (invincible during animation) and long-charge Cluster Sphere, and burst its Exaflare Ability Gauge in Reunion before healing HP/MP/AP right after impact.',
+      'Bahamut Fury keeps turning to face Zack, so do not chase its back. Keep Regen and Barrier active, guard or dodge Hexafang (it is invincible during the animation) and Cluster Sphere, and restore HP, MP, and AP right after Exaflare lands.',
     editionNote: 'Reunion HD adjusted HP to 16,000 Normal / 24,000 Hard (PSP Normal: 18,000), gave it Fire/Ice/Thunder half-resistance, and added an Exaflare Ability Gauge.',
   },
   {
@@ -128,9 +129,10 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     location: 'Ch. 5 — Modeoheim Mako Excavation Facility',
     hpNormal: '14,800',
     weaknesses: 'None (Alternates physical or magic nullification)',
-    stealAndDrop: 'No steal / Unlocks Genesis DMW image',
+    stealAndDrop: 'Steal: Elixir (Elixir x2 rare) · Drop: MBarrier (also unlocks Genesis DMW)',
     tactics:
-      'Bring both strong physical attacks and offensive magic because Genesis shifts stances to nullify one damage type. Equip Star Pendant or Esuna for Poison and Curse, and stagger his Black Flurry Ability Gauge.',
+      'Bring both melee attacks and magic, since Genesis uses Defense and Magic Defense to block one type at a time (or clear his shields and Regen with Dispel). Equip Gris-Gris Bag against Curse, guard homing Black Feathers, and dodge Dark Energy.',
+    editionNote: 'In Reunion, damaging Genesis while Black Flurry charges drains its Ability Gauge.',
   },
   {
     id: 'bestiary-a-griffon',
@@ -141,7 +143,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Immune: Poison, Silence, Death, Blow Away)',
     stealAndDrop: 'Steal: SPR Mako Stone · Drop: Hi-Potion (Cura rare; PSP story clear: Cura)',
     tactics:
-      'Fast Bathhouse semi-boss that chains Feather Shots, piercing Maser, Stun-inflicting Pressure, Fira, Drain, and Wall. Stay aggressive behind it—when it starts casting Wall at low HP, rush its back for staggering back-crits or strip with Dispel.',
+      'Watch for fast Feather Shots, piercing Maser, and Pressure, which can stun you. At low HP it starts casting Wall. Attack from behind to interrupt the cast, or use Dispel to remove Wall. It can also use Fira and Drain.',
   },
   {
     id: 'bestiary-angeal-penance',
@@ -149,36 +151,39 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     spoilerAlias: 'Ch. 5 Boss',
     category: 'Story Boss',
     location: 'Ch. 5 — Modeoheim Bathhouse 2F Hall',
-    hpNormal: '27,800',
+    hpNormal: '27,800 (PSP)',
     hpHard: '79,890 (PSP)',
-    weaknesses: 'None (Dispel buffs; equip Lightning/Thunder/Bolt Armlet vs Thunder of Envy)',
+    weaknesses: 'No elemental weakness on PSP. Dispel removes its shields.',
     stealAndDrop: 'Steal: Bronze Armlet · Drop: Lightning Armlet',
     tactics:
-      '[[SPOILER:Ch. 5 Boss|Angeal Penance]] casts Defense of Lust (Barrier + MBarrier) and heals with End of Gluttony—strip buffs immediately with Dispel. Equip the Lightning Armlet from the Boiler Room (or Thunder/Bolt Armlet) and stay directly behind its flanks: it defaults to Thunder of Envy from behind, which your armlet halves/nulls/absorbs while you chain back-crits. Heal after piercing Charge of Greed and break its Unleashed Wrath Ability Gauge (~2,400 SPR-piercing dmg).',
+      '[[SPOILER:Ch. 5 Boss|Angeal Penance]] casts Defense of Lust (Barrier and MBarrier) and heals with End of Gluttony—clear its buffs right away with Dispel. Wear the Lightning Armlet from the Boiler Room (or a Thunder or Bolt Armlet) and stay behind its flanks: it favors Thunder of Envy from behind, which your armlet cuts or absorbs while you land critical hits. Heal after Charge of Greed and keep above 3,000 HP for Unleashed Wrath (~2,400 damage).',
+    editionNote: 'In Reunion, you can drain the Unleashed Wrath Ability Gauge with spells, melee combos, or a stored Limit Break.',
   },
   {
     id: 'bestiary-generals-tank',
     name: "General's Tank",
     category: 'Story Boss',
     location: 'Ch. 6 — Junon Perimeter Level 6',
-    hpNormal: '22,860',
-    weaknesses: 'None (Thunder recommended on mechanical adds)',
+    hpNormal: '22,860 (PSP: 26,860)',
+    hpHard: '89,154 (Reunion)',
+    weaknesses: 'None. Thunder works well on the Support Machines.',
     stealAndDrop: 'Steal: HP Mako Stone (Power Attack rare) · Drop: Bronze Bangle (Bulletproof Vest rare)',
     tactics:
-      'Deploys with 5 Support Machines that feed its cannon volleys. Activate Barrier to halve its heavy physical shells, test your newly unlocked Buster Sword Battle Stance to guard-counter, and clear Support Machines fast.',
-    editionNote: 'Reunion HD lowered HP to 22,860 (PSP Original had 26,860 HP) and introduces Buster Sword Battle Stance right here.',
+      'Deploys with 5 Support Machines that fire fast magic shots. Cast Barrier and MBarrier, destroy 3 or 4 Support Machines, and leave 1 alive so the Tank never uses Eject! to respawn all five. Attack from behind with Thunder or heavy melee strikes.',
+    editionNote: 'Reunion lowers Normal HP from 26,860 (PSP) to 22,860 and introduces Buster Sword Battle Stance right before this fight.',
   },
   {
     id: 'bestiary-guard-scorpion',
     name: 'Guard Scorpion',
     category: 'Story Boss',
     location: 'Ch. 6 — Junon Airport',
-    hpNormal: '52,180',
-    weaknesses: 'None (Thunder spells recommended)',
+    hpNormal: '52,180 (PSP: 49,180)',
+    hpHard: '182,630 (Reunion)',
+    weaknesses: 'None. Thunder spells work well.',
     stealAndDrop: 'Steal: Shinra Alpha (Shinra Beta rare) · Drop: Bulletproof Vest (Shinra Alpha rare)',
     tactics:
-      'Watch for Target Search immediately followed by Tail Laser—either break the Ability Gauge with Buster Sword Battle Stance Strong Attacks and Thundara or hold Buster Guard to slash incoming damage by 80%.',
-    editionNote: 'Reunion HD raised HP to 52,180 (PSP Original had 49,180 HP).',
+      'Stay behind its legs for rear critical hits and to disrupt Target Search. Cast Barrier and MBarrier against Type-98 Cannon and EM Field, and hold Guard if Tail Laser (~1,750 damage) fires.',
+    editionNote: 'Reunion raises Normal HP from 49,180 (PSP) to 52,180, lets you drain the Tail Laser Ability Gauge, and gives Buster Guard 80% damage reduction.',
   },
   {
     id: 'bestiary-bomb',
@@ -202,7 +207,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Stop (Thunder and Assault Twister+ shred it)',
     stealAndDrop: 'Steal: Blizzard · Drop: Potion (drops Coffin Keys during Ch. 8 Wonder #5)',
     tactics:
-      'Hunt Sahagin in the Shinra Manor Underground Cave during Chapter 8 to obtain the Coffin Keys needed for Seven Wonders #5. Rush it with Assault Twister+ or Buster Stance Strong Attacks to interrupt its water attacks.',
+      'Defeat Sahagin in the Shinra Manor Underground Cave during Chapter 8 (PSP Chapter 9) until one drops the Coffin Keys for Seven Wonders #5. Use Thunder or Assault Twister+ to finish it quickly.',
   },
   {
     id: 'bestiary-g-deleter',
@@ -226,7 +231,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Phase 1 summons 4 Materia orbs: 14,352 HP each)',
     stealAndDrop: 'No steal / Story clear reward',
     tactics:
-      '[[SPOILER:Ch. 8 Reactor Boss|Sephiroth]] fights in two phases. Phase 1: cast Barrier, equip Thunder Armlet, and either shatter his 4 orbiting Materia orbs (Fire weak Ice, Ice weak Thunder, Thunder weak Fire, Support heals/dispels) or clear Fire + Support first. Immediately pop X-Potion or Curaga whenever Heartless Angel drops Zack to 1 HP, and guard/dodge piercing Draw Slash. Phase 2 (narrow catwalk): being pushed off the edge is an INSTANT GAME OVER that bypasses Phoenix Down Raise—stay aggressive with Buster Sword Battle Stance super armor, Master Vital Slash, or high-tier magic, heal after Heartless Angel, and break Octaslash (~75% & ~25% HP).',
+      '[[SPOILER:Ch. 8 Reactor Boss|Sephiroth]] fights in two phases. Wear a Thunder Armlet and cast Barrier for the first phase. The Fire orb is weak to Ice, the Ice orb to Thunder, and the Thunder orb to Fire. Take out the Fire orb and the Support orb (it heals and dispels) first. Leave an orb alive to stop him teleporting. Heal as soon as Heartless Angel brings you to 1 HP. In Phase 2, use Master Vital Slash or strong spells to push him back. If you fall off the catwalk, Raise won’t save you.',
+    editionNote: 'In Reunion, Battle Stance helps resist catwalk knockback and you can drain the Octaslash Ability Gauge (~75% and ~25% HP).',
   },
   {
     id: 'bestiary-g-eliminator',
@@ -238,7 +244,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Immune: Gravity, ailments)',
     stealAndDrop: 'Steal: Mountain Chocobo Armlet (Iron Bangle rare) · Drop: MP Mako Stone (AP Mako Stone rare; PSP: Blast Wave)',
     tactics:
-      'Counters immediately after taking hits and fires heavy Firaga/Thundaga spells plus piercing slashes. Cast MBarrier + Barrier, dodge to its rear, and punish with single high-damage Vital Slash or Battle Stance hits rather than long unsafe combos; heal immediately after piercing Stranglehold / Eagle Grip.',
+      'Counters right after taking a hit and casts heavy Firaga and Thundaga spells alongside defense-piercing slashes. Cast MBarrier and Barrier, roll behind it, and hit once with Vital Slash or a heavy attack before dodging its claw counter. Heal right after Stranglehold or Eagle Grip.',
+    editionNote: 'In Reunion, Battle Stance Strong Attacks work well for single-hit punishes and breaking its Ability Gauge.',
   },
   {
     id: 'bestiary-hollander',
@@ -251,7 +258,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Halves: Fire, Ice, Thunder (Reunion)',
     stealAndDrop: 'Steal: Dark Matter (x2 rare) · Drop: Status Ward',
     tactics:
-      'Equip Stop, Curse, Poison & Silence protection (Gris-Gris Bag + Sprint Shoes/Crystal Gloves/Ribbon). Evade Deadly Breath at all costs (strips positive buffs + inflicts Curse/Poison/Silence!). When Funny Worm spawns 6 Land Worms (4,400 HP each, cast Stop/Gravity), wipe most with Blast Wave/Darkness but leave 1–2 alive so he does not immediately resummon. Interrupt Invincible ("I am all right now!") and heal after Gravity-based Dimensional Missile (75% current HP).',
+      'Wear gear that blocks Stop, Curse, Poison, and Silence, such as a Gris-Gris Bag, Sprint Shoes, Crystal Gloves, or Ribbon. Run from Deadly Breath: it removes your buffs and can inflict Curse, Poison, and Silence. Funny Worm summons six Land Worms (4,400 HP each) that cast Stop and Gravity. Use Blast Wave or Darkness to clear most but leave one or two so he doesn’t summon a fresh group. Attack when he starts casting Invincible and heal after Dimensional Missile, which takes 75% of your current HP.',
   },
   {
     id: 'bestiary-behemoth-king',
@@ -263,7 +270,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Immune: ailments, Blow Away — susceptible to Gravity)',
     stealAndDrop: 'Steal: Iron Bangle (X-Potion rare) · Drop: Goddess Wing Key',
     tactics:
-      'Unlocked at the end of the Cage of Binding / Howling Fang optional route (needs Iron Bars Key from Cell #31). Maintain MBarrier/Wall and high SPR so its unavoidable Comet Limit Break does not exceed 9,999 damage. Dodge to its left (your right) to avoid piercing Claw and Gyro Tail sweeps, Dispel Regen, and punish with Costly Punch or Gravity.',
+      'Get the Iron Bars Key from Cell #31 to open its cell. Keep MBarrier or Wall up and raise SPR: Comet can deal over 9,999 damage without protection. Roll to its left (your right) to avoid Claw and Gyro Tail. Cast Dispel to remove Regen, then use Costly Punch or Gravity.',
   },
   {
     id: 'bestiary-g-regicide',
@@ -275,7 +282,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None (Susceptible to Gravity; Immune: ailments, Blow Away)',
     stealAndDrop: 'Steal: River Chocobo Armlet (Titanium Bangle rare) · Drop: MP Mako Stone (AP Mako Stone rare)',
     tactics:
-      'Mandatory pre-door boss triggered upon placing all 7 Goddess Materia in the altar. Equip Thunder/Bolt Armlet (nullifies/absorbs lethal Tri-Thundaga!) and Flame/Blaze Armlet (for Firaga), cast Barrier + MBarrier, dodge its VIT-piercing slashes, and heal after Stranglehold / Eagle Grip.',
+      'Placing all seven Goddess Materia in the altar starts the fight. Wear a Thunder or Bolt Armlet to block or absorb Tri-Thundaga and a Flame or Blaze Armlet for Firaga. Cast Barrier and MBarrier, dodge the slashes that ignore VIT, and heal after Stranglehold or Eagle Grip.',
   },
   {
     id: 'bestiary-genesis-avatar',
@@ -285,10 +292,10 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     location: 'Ch. 10 — Banora Underground (Light of Doom)',
     hpNormal: '600,000 (Planted Sword: 230,000)',
     hpHard: '950,000 (PSP; Sword: 754,350)',
-    weaknesses: 'Elemental magic hits Avatar from range; Costly Punch shreds planted Sword (Shadow Flare & Flare are non-elemental magic—mitigate with MBarrier/Wall + high SPR)',
+    weaknesses: 'Elemental magic hits Avatar from range; Costly Punch shreds the planted Sword (Shadow Flare and Flare are non-elemental magic—reduce their damage with MBarrier or Wall and high SPR)',
     stealAndDrop: 'Summoned G Shadow adds drop Soma, Ether, Hi-Potion (Elixir rare)',
     tactics:
-      'Equip Genji Shield + Ziedrich (or Wall + high SPR; Wizard Bracelet absorbs Fire/Ice/Thunder from G Shadow Mages, not non-elemental Shadow Flare), plus Darkness/Quake for adds and Costly Punch for the Sword. Whenever the Sword slams into the arena, wipe the 4 summoned G Shadows (Scythes -> Knights -> Mages -> mixed double waves at low HP) and unload Costly Punch into the Sword (defeating the Sword ends Phase 1). Block Over Drive (drains MP/AP & dispels buffs) and break the Purgatorial Wave Ability Gauge (75% current HP).',
+      'Use Genji Shield with Ziedrich or Wall with high SPR. Wizard Bracelet absorbs Fire, Ice, and Thunder from the G Shadow Mages but not Shadow Flare. When the sword is planted, use Darkness or Quake to clear the four G Shadows, then use Costly Punch on the sword to end this phase. Scythes come first, then Knights, Mages, and mixed double waves at low HP. Guard Over Drive, which drains MP and AP and strips buffs. In Reunion, attack during Purgatorial Wave’s charge to weaken or cancel it (full strength takes 75% of your current HP).',
   },
   {
     id: 'bestiary-genesis-finale',
@@ -301,7 +308,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'None',
     stealAndDrop: 'Story climax — unlocks SOLDIER of Legend if Difficulty is set to Hard',
     tactics:
-      'Opens with an uninterruptible red sword charge (cast Wall or land free Costly Punches!). Guard multi-hit Homing, Flash, and Dancing Sword (dodge the final piercing plunge and back-crit while his back is turned!). In Reunion HD, falling here lets you retry Phase 2 directly and adjust equipment without repeating [[SPOILER:Ch. 10 Final Boss|Genesis Avatar]].',
+      'You can’t interrupt his opening red sword charge. Use the time to cast Wall or land Costly Punch. Guard Homing, Flash, and Dancing Sword, then dodge the final plunge and hit him from behind. In Reunion, if you lose, you can adjust your equipment and retry this phase without repeating [[SPOILER:Ch. 10 Final Boss|Genesis Avatar]].',
     editionNote: 'Reunion HD lets you toggle Difficulty to Hard right before entering the final door and retry [[SPOILER:Ch. 10 Final Boss|Genesis (Finale)]] directly on KO.',
   },
   {
@@ -313,7 +320,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Neutral (Do NOT kill—satisfy its exact 4-ability request sequence)',
     stealAndDrop: 'No steal · First appease unlocks Magic Pot DMW; M7-6-6 drops Genji Shield',
     tactics:
-      'Magic Pot asks for 4 specific abilities in sequence. For the Magic Pot DMW image, farm M10-2-3 (Master Tonberry) with Jump, Fira, Gravity, and standard Assault Twister (not Assault Twister+). For Genji Shield in M7-6-6, equip Gil Toss, Costly Punch, Break Damage Limit (99,999 hit), and 3–4 Octaslash materia in Heavenly DMW state. In Reunion HD you can forfeit without losing your save if caught unprepared.',
+      'Use the abilities Magic Pot asks for, in order. For the DMW image in M10-2-3 (Master Tonberry), use Jump, Fira, Gravity, and Assault Twister (not Assault Twister+). For Genji Shield in M7-6-6, use Gil Toss, Costly Punch, a hit for 99,999, and Octaslash. Raise your damage limit and equip 3–4 Octaslash materia. Use Lucky Stars before the encounter to reach a Heavenly DMW state; in Reunion, you can keep a rolled Octaslash until the last request.',
   },
   {
     id: 'bestiary-mover',
@@ -324,7 +331,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Circlet (Hypno Crown rare) · Drop: Silver Armlet',
     tactics:
-      'Bouncing spherical trios that yield solid SP and accessories. Wipe the group cleanly with Quake or Electrocute, and Mug for Hypno Crown fodder.',
+      'Bouncing spherical trios that give good SP and accessories. Wipe the group cleanly with Quake or Electrocute, and use Mug if you want extra Hypno Crowns.',
   },
   {
     id: 'bestiary-mover-ex',
@@ -335,7 +342,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Mythril x2 (Flare rare) · Drop: Rune Armlet',
     tactics:
-      'Top-tier SP and Mythril fusion farm before the M9-6 tier. Equip Mog Amulet and Brigand Gloves to steal Mythril x2 or rare Flare materia, then sweep with Quake or Costly Punch.',
+      'Fight Mover EX to collect SP and Mythril before the M9-6 missions. Equip Mog’s Amulet and Brigand’s Gloves and use Steal for two Mythril or a rare Flare materia. Defeat it with Quake or Costly Punch.',
   },
   {
     id: 'bestiary-tonberry',
@@ -357,7 +364,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Good-Luck Charm (x2 rare) · Drop: HP/Power Stone · 10,000 Gil',
     tactics:
-      'Massive HP sponge with devastating Chef Knife and Junk attacks. Keep Auto-Barrier/Endure active, Mug for Good-Luck Charms, and alternate Costly Punch with Aerial Drain for invincibility frames.',
+      'Tonberry King takes a lot of hits, and Chef Knife and Junk deal heavy damage. Keep Auto-Barrier and Endure active, and use Mug for Good-Luck Charms. Alternate Costly Punch with Aerial Drain to dodge while you’re in the air.',
   },
   {
     id: 'bestiary-holy-tonberry',
@@ -368,7 +375,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Mythril (Gold Rolling Pin x4 rare — best Gil farm!) · Drop: Mythril (x2 rare) · 20,000 Gil',
     tactics:
-      'The single best endgame Gil farm in Reunion HD. Equip Mog Amulet, Jeweled Ring, and Mug to steal Gold Rolling Pin x4 (worth huge Gil to fund Genji Helm and Hard Mode Gil Toss), then obliterate it with 99,999 Costly Punches.',
+      'Use this fight to pay for Genji Helm or Gil Toss. Equip Mog’s Amulet and Jeweled Ring, then use Mug to steal four Gold Rolling Pins worth 200,000 Gil in total. Finish the fight with 99,999-damage Costly Punch hits.',
   },
   {
     id: 'bestiary-kactuar',
@@ -401,7 +408,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Tri-Fire (Tri-Thundaga rare) · Drop: Mythril Armlet',
     tactics:
-      'The premier Reunion HD SP farm in M9-5-3: clearing Three Stars without taking damage awards 20,000–40,000 SP per encounter, fueling your +999% HP and 255 stat fusions in minutes.',
+      'Defeat Three Stars in M9-5-3 without taking damage to earn 20,000–40,000 SP per fight. Use those points for Materia Fusion to raise your HP bonus to +999% or reach a total of 255 in another stat.',
   },
   {
     id: 'bestiary-minerva',
@@ -411,9 +418,9 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     hpNormal: '10,000,000',
     hpHard: '77,777,777 (PSP Hard: 20,000,000)',
     weaknesses: 'Halves: Fire, Ice, Thunder · Immune: All Ailments, Gravity, Zantetsuken',
-    stealAndDrop: 'Steal: 99x Phoenix Down (no abort-keep in Reunion) · Reward: Divine Slayer + Divine Rule Broken',
+    stealAndDrop: 'Steal: 99 Phoenix Downs (25% base chance; 100% with Brigand’s Gloves) · Reward: Divine Slayer and Divine Rule Broken',
     tactics:
-      'Bring 99,999 HP, 255 VIT, 255 SPR, Genji Shield, Genji Armor, Genji Glove, and Ziedrich. Pre-use Phoenix Down, Mug turn 1 for 99x Phoenix Down, push Judgement Arrow Ability Gauge to 75% or lower (drops Hard 99,999 to 75,000), dodge or Aerial Drain unguardable Ultima, and re-apply Raise after Judgement Arrow or Hard Mode Flash Slash.',
+      'Aim for 99,999 HP, 255 VIT, and 255 SPR with Genji Shield, Genji Armor, Genji Glove, and Ziedrich. Use a Phoenix Down before the fight and Mug for 99 more. In Reunion, dodge Ultima or use Aerial Drain; you can’t guard it. On Reunion Hard, drain Judgement Arrow’s gauge to 75% or lower to cut damage from 99,999 to 75,000. Use another Phoenix Down if Judgement Arrow or Hard Flash Slash removes Raise.',
     editionNote: 'Reunion HD increased Hard HP to 77,777,777, made Ultima unguardable, added an Ability Gauge to Judgement Arrow, made Hard Flash Slash dispel Raise, and removed PSP abort-steal Gil farming.',
   },
 ];
@@ -440,7 +447,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     unlockCondition: 'Story unlock: given by Cissnei on LOVELESS Avenue in Chapter 3 (PSP Ch. 4).',
     missable: false,
     keyStock: [
-      { name: 'Fire / Blizzard / Thunder / Cure / Libra', price: '1,000 Gil each', note: 'Essential Libra fusion fodder' },
+      { name: 'Fire / Blizzard / Thunder / Cure / Libra', price: '1,000 Gil each', note: 'Buy Libra to pass stats along in Materia Fusion' },
       { name: 'Esuna', price: '3,000 Gil' },
       { name: 'Star Pendant / White Cape / Headband', price: '3,000 Gil each' },
     ],
@@ -454,7 +461,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     keyStock: [
       { name: 'Hi-Potion', price: '500 Gil' },
       { name: 'Firaga / Blizzaga / Thundaga', price: '10,000 Gil each' },
-      { name: 'Octaslash / Rush Assault / Air Strike / Meteor Shots / Healing Wave / Lucky Stars', price: '10,000 Gil each', note: 'Critical for DMW 100% and Costly Punch fusion' },
+      { name: 'Octaslash / Rush Assault / Air Strike / Meteor Shots / Healing Wave / Lucky Stars', price: '10,000 Gil each', note: 'Equip copies to see the matching character more often, or fuse one with Goblin Punch to make Costly Punch.' },
     ],
   },
   {
@@ -464,7 +471,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     unlockCondition: 'Clear Mission 2-3-1: Unidentified Monsters.',
     missable: false,
     keyStock: [
-      { name: 'Drainga', price: '18,000 Gil', note: 'Core ingredient for Aerial Drain fusion' },
+      { name: 'Drainga', price: '18,000 Gil', note: 'Fuse with ATK Up to make Aerial Drain.' },
       { name: 'Carbon Bangle / Rune Armlet / Sea Chocobo Armlet', price: '8,000 Gil each' },
       { name: 'Hyper Wrist / Shinra Beta / Hypno Crown / Tarot Cards', price: '8,000 Gil each' },
     ],
@@ -473,7 +480,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-05-junon-souvenirs',
     number: 5,
     name: 'Junon Souvenirs',
-    unlockCondition: 'Chest / clear reward in Mission 2-4-1: A Solitary Island.',
+    unlockCondition: 'Get the address in Mission 2-4-1: A Solitary Island. It’s a clear reward in Reunion; check the chests on PSP.',
     missable: false,
     keyStock: [
       { name: 'Chocobo Stomp / 1000 Needles / Murderous Thrust', price: '10,000 Gil each', note: 'Chocobo Mode DMW boost materia' },
@@ -485,7 +492,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     number: 6,
     name: 'Mythril Mine Trading',
     pspAltName: 'Mythril Mine Traders',
-    unlockCondition: 'Chest / clear reward in Mission 2-4-5: Cave-in Investigation.',
+    unlockCondition: 'Get the address in Mission 2-4-5: Cave-in Investigation. It’s a clear reward in Reunion; check the chests on PSP.',
     missable: false,
     keyStock: [
       { name: 'Protect Ring', price: '30,000 Gil', note: 'Auto-Barrier and Auto-MBarrier' },
@@ -500,8 +507,8 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     unlockCondition: 'Clear Mission 4-2-6: The Five Saints of Wutai.',
     missable: false,
     keyStock: [
-      { name: 'Quake', price: '18,000 Gil', note: 'Top AoE mission sweeper (NOT at QMC+)' },
-      { name: 'Aerial Drain', price: '18,000 Gil', note: 'Top i-frame dodge + heal command' },
+      { name: 'Quake', price: '18,000 Gil', note: 'Hits groups of enemies. Buy it here, not at Research Dept. QMC+.' },
+      { name: 'Aerial Drain', price: '18,000 Gil', note: 'Heals Zack and lets him avoid attacks while he’s in the air.' },
       { name: 'Hell Firaga / Hell Blizzaga / Hell Thundaga', price: '15,000 Gil each' },
       { name: 'Status Strike / Status Ward / Elemental Strike / Elemental Ward', price: '40,000 Gil each' },
       { name: 'Drain Blade / Firaga Blade / Blizzaga Blade / Thundaga Blade', price: '10,000 Gil each' },
@@ -511,7 +518,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-08-happy-turtle',
     number: 8,
     name: 'The Happy Turtle',
-    unlockCondition: 'MISSABLE CHAIN: Chest / reward in M4-3-6: Stop the Assailants (requires catching all 6 Wutai Spies in Ch. 5–7).',
+    unlockCondition: 'Catch all six Wutai spies before leaving Midgar, then get the address in M4-3-6: Stop the Assailants. In Reunion it’s a clear reward; on PSP, check the chests.',
     missable: true,
     keyStock: [
       { name: 'Fira / Blizzara / Thundara / Cura', price: '3,000 Gil each' },
@@ -523,8 +530,8 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-09-sector-7',
     number: 9,
     name: 'Sector 7 Shop',
-    unlockCondition: 'MISSABLE CHAIN: Chest / reward in M4-4-3: Infiltration (branches off M4-3 Wutai Spies chain from Ch. 5–7).',
-    missable: true,
+    unlockCondition: 'Clear Mission 4-4-3: Infiltration (M4-4-1 unlocks after M4-2-6: The Five Saints of Wutai).',
+    missable: false,
     keyStock: [
       { name: 'Wizard Bracelet', price: '80,000 Gil', note: 'MP +60% & Absorbs Fire/Ice/Thunder (useful vs elemental magic & G Shadow Mages)' },
       { name: 'Dragon Armlet / Element Blade', price: '20,000 Gil each' },
@@ -536,7 +543,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-10-sector-8-materia',
     number: 10,
     name: 'Sector 8 Materia Shop',
-    unlockCondition: 'MISSABLE CHAIN: Clear M6-2-1: Slum Development Plan 1 (speak to City Planning Exec in Shinra HQ Entrance in Ch. 5–7).',
+    unlockCondition: 'Talk to the City Planning Executive in the Shinra Building lobby before leaving Midgar, then clear M6-2-1: Slum Development Plan 1.',
     missable: true,
     keyStock: [
       { name: 'Drain', price: '5,000 Gil' },
@@ -548,7 +555,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-11-sector-5-materia',
     number: 11,
     name: 'Sector 5 Materia Shop',
-    unlockCondition: 'MISSABLE CHAIN: Clear M6-2-3: Mako Excavation Site (same Ch. 5–7 City Planning Exec unlock).',
+    unlockCondition: 'Get missions from the City Planning Executive in the Shinra Building lobby before leaving Midgar, then clear M6-2-3: Mako Excavation Site.',
     missable: true,
     keyStock: [
       { name: 'Poison / Silence', price: '1,000 Gil each' },
@@ -559,7 +566,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-12-sector-6-acc',
     number: 12,
     name: 'Sector 6 Accessory Shop',
-    unlockCondition: 'MISSABLE CHAIN: Clear M6-2-6: Underground City (same Ch. 5–7 City Planning Exec unlock).',
+    unlockCondition: 'Get missions from the City Planning Executive in the Shinra Building lobby before leaving Midgar, then clear M6-2-6: Underground City.',
     missable: true,
     keyStock: [
       { name: 'Bronze Bangle / Bronze Armlet / Chocobo Armlet', price: '500 Gil each' },
@@ -570,7 +577,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     id: 'shop-13-nibel-acc',
     number: 13,
     name: 'Nibel Accessories',
-    unlockCondition: 'Chest / reward in Mission 6-4-4: Hiding in the Wasteland.',
+    unlockCondition: 'Get the address in Mission 6-4-4: Hiding in the Wasteland. It’s a clear reward in Reunion; check the chests on PSP.',
     missable: false,
     keyStock: [
       { name: 'Mortal / Venom / Mute / System / Paralyzing Shock', price: '15,000 Gil each' },
@@ -583,7 +590,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     number: 14,
     name: 'Bone Village Commerce',
     pspAltName: 'Bone Village Outlet',
-    unlockCondition: 'Chest / reward in Mission 7-5-3: Girl on the Desert Island.',
+    unlockCondition: 'Get the address in Mission 7-5-3: Girl on the Desert Island. It’s a clear reward in Reunion; check the chests on PSP.',
     missable: false,
     keyStock: [
       { name: 'Graviga', price: '15,000 Gil', note: 'Fuse Master Graviga + Libra for Darkness' },
@@ -595,7 +602,7 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     number: 15,
     name: 'Network Shop Duo',
     pspAltName: 'Online Shop Duo',
-    unlockCondition: "Chest / reward in Mission 9-3-3: Genesis's New Weapon.",
+    unlockCondition: "Get the address in Mission 9-3-3: Genesis's New Weapon. It’s a clear reward in Reunion; check the chests on PSP.",
     missable: false,
     keyStock: [
       { name: 'Wizard Bracelet', price: '80,000 Gil' },
@@ -613,10 +620,10 @@ export const SHOPS_CATALOG: ShopCatalogEntry[] = [
     unlockCondition: 'Clear Mission 9-5-4: Abnormal Power.',
     missable: false,
     keyStock: [
-      { name: 'Genji Helm', price: '1,000,000 Gil', note: '1x purchase — 0 MP/AP cost & Auto-Libra' },
-      { name: 'Dualcast', price: '30,000 Gil', note: 'Shop-only (cannot be fused; default MP +60%)' },
-      { name: 'Apocalypse', price: '10,000 Gil', note: 'Genesis DMW boost materia' },
-      { name: 'Precious Watch / Jeweled Ring', price: '10,000 Gil each', note: 'Double Gil & double item drops' },
+      { name: 'Genji Helm', price: '1,000,000 Gil', note: 'You can buy it once. Removes MP and AP costs and adds Auto-Libra.' },
+      { name: 'Dualcast', price: '30,000 Gil', note: 'Adds MP +60% and cannot be made with Materia Fusion.' },
+      { name: 'Apocalypse', price: '10,000 Gil', note: 'Makes Genesis more likely to appear on the DMW.' },
+      { name: 'Precious Watch / Jeweled Ring', price: '10,000 Gil each', note: 'Precious Watch doubles Gil; Jeweled Ring doubles item drops.' },
     ],
   },
 ];
