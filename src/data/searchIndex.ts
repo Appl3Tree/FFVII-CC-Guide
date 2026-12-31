@@ -314,7 +314,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         subtitle: b.unlock,
         tab: 'dmw-genji',
         targetId: 'buster-sword-' + idx,
-        keywords: b.note + ' buster sword stance proficiency damage limit break barrier piercing',
+        keywords: b.note + ' buster sword stance proficiency damage limit break barrier piercing barrier break',
         badge: 'Buster Sword',
       }),
     ),

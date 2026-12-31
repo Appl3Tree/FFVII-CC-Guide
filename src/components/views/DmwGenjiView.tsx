@@ -168,7 +168,7 @@ export function DmwGenjiView({
             on Switch. In each battle, you can gain up to <strong>0.57%</strong>: 0.25% from Strong
             Attack kills, 0.25% from Command Materia kills, and 0.07% from blocking hits in stance.
             Proficiency caps at <strong>100%</strong> (if you appear stuck at 95%, defeat more
-            Barrier-bearing enemies in Battle Stance to unlock Barrier Removal for the final +5%).
+            Barrier-bearing enemies in Battle Stance to unlock Buster Sword: Barrier Break for the final +5%).
             Your Proficiency carries over to New Game+.
           </p>
           <div className="mt-4 grid gap-3 md:grid-cols-3">

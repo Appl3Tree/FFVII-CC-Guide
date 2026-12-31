@@ -115,7 +115,7 @@ export function DmwGenjiProgressionSchematic({
               Damage Limit Break: Up to 99,999
             </text>
             <text x="662" y="170" fill="var(--accent-lifestream)" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              Barrier Piercing &amp; Removal (+5% each)
+              Barrier Piercing &amp; Break (+5% each)
             </text>
             <text x="662" y="206" className="svg-sub" fontSize="9.4">
               100% true cap · Carries over to New Game+.

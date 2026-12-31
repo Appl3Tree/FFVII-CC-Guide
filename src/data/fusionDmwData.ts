@@ -207,19 +207,19 @@ export const BUSTER_SWORD_MILESTONES: {
     note: 'Grind quickly in M1-1-1: block a hit in Battle Stance (0.07–0.08%), defeat one trooper with a Strong Attack (+0.25%), and defeat another with a Battle Stance Command Materia like Assault Twister+ (+0.25%). Each action category caps around 26% lifetime (reported).',
   },
   {
-    threshold: 'Damage Limit Break (~14–23%)',
-    unlock: '99,999 Damage in Battle Stance (plus a +10% Proficiency bonus)',
-    note: 'Typically unlocks around ~14–23% Proficiency after reaching a Battle Stance damage threshold (reported; exact trigger count not confirmed). Once unlocked, you can deal up to 99,999 in stance without Brutal or Genji Glove.',
+    threshold: 'Damage Limit Break (Action-Triggered)',
+    unlock: '99,999 Damage in Battle Stance (+10% Proficiency bonus)',
+    note: 'Action-triggered rather than a fixed percentage milestone (commonly pops around 14–23% Proficiency after dealing enough Battle Stance damage). Once unlocked, you can deal up to 99,999 in stance without Brutal or Genji Glove.',
   },
   {
-    threshold: 'Barrier Piercing & Barrier Removal',
-    unlock: 'Ignore, then Remove Enemy Physical Barriers (+5% bonus each)',
-    note: 'Defeat Barrier-bearing enemies with Battle Stance Strong Attacks or Command Materia to unlock Barrier Piercing (+5%), then continue defeating Barrier enemies to unlock Barrier Removal (+5%) (reported; exact trigger counts not confirmed). Does not remove MBarrier or Null Magic.',
+    threshold: 'Buster Sword: Barrier Piercing & Barrier Break (Action-Triggered)',
+    unlock: 'Ignore, then Break Enemy Physical Barriers (+5% bonus each)',
+    note: 'Both unlocks are action-triggered rather than fixed percentage milestones: defeat Barrier-bearing enemies with Battle Stance Strong Attacks or Command Materia to trigger Buster Sword: Barrier Piercing (+5%, ignores enemy Barrier effects when dealing damage), then keep defeating Barrier enemies in stance to trigger Buster Sword: Barrier Break (+5%, breaks enemy Barrier effects). Neither removes MBarrier or Null Magic.',
   },
   {
     threshold: '100% True Cap',
     unlock: 'Full Mastery (No 95% Wall)',
-    note: 'Buster Sword Proficiency caps at 100%, not 95% (unlocking a red Battle Stance aura at 100%). The apparent 95% wall happens when Barrier Removal is still locked—farm Barrier-bearing enemies (such as M9-6-5) in Battle Stance after Barrier Piercing to earn the final +5%.',
+    note: 'Buster Sword Proficiency caps at 100%, not 95% (unlocking a red Battle Stance aura at 100%). The apparent 95% wall happens when Buster Sword: Barrier Break is still locked — defeat Barrier-bearing enemies (such as in M9-6-5) in Battle Stance after unlocking Barrier Piercing to earn the final +5%.',
   },
   {
     threshold: 'New Game+',

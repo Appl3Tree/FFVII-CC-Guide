@@ -322,7 +322,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M2-2-6 · M2-5-4..6 · M7-6-6 · M10-2-3',
     hpNormal: '999,999',
-    editionNote: 'Reunion guides list 999,999 HP without a separate Hard figure. Answer its four requests rather than trying to deplete its HP.',
+    hpHard: '999,999',
+    editionNote: '999,999 HP and 9,999 MP on both Normal and Hard (M7-6-6). Answer its four requests rather than trying to deplete its HP.',
     weaknesses: 'Neutral (Do NOT kill—satisfy its exact 4-ability request sequence)',
     stealAndDrop: 'No steal · First appease unlocks Magic Pot DMW; M7-6-6 drops Genji Shield',
     tactics:
@@ -379,6 +380,8 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Rare Mission Enemy',
     location: 'M9-6-2: The Lowest Tier',
     hpNormal: '728,770',
+    hpHard: '1,508,770',
+    editionNote: 'Has 1,508,770 HP and 9,999 MP in M9-6-2 on Reunion Hard Mode.',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Mythril (Gold Rolling Pin x4 rare — best Gil farm!) · Drop: Mythril (x2 rare) · 20,000 Gil',
     tactics:
@@ -398,10 +401,12 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
   },
   {
     id: 'bestiary-kactuare',
-    name: 'Kactuare',
+    name: 'Kactaar (PSP: Kactuare)',
     category: 'Rare Mission Enemy',
     location: 'M9-6-1: Toughest Monsters',
     hpNormal: '399,999',
+    hpHard: '399,999',
+    editionNote: 'Named Kactaar in Reunion HD (M9-6-1; 399,999 HP and 999 MP on Hard) and Kactuare on PSP.',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Doc Code · Drop: Luck Stone',
     tactics:
