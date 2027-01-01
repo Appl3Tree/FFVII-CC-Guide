@@ -39,7 +39,7 @@ for (const file of walk(srcDir)) {
 for (const coreFile of ['src/data/trackables.ts', 'src/data/searchIndex.ts']) {
   const content = fs.readFileSync(path.join(root, coreFile), 'utf8');
   const staticImportRe =
-    /^import\s+(?!type\b).*from\s+['"]\.\/(missionsData|fusionDmwData|trophiesData|encyclopediaData)['"]/m;
+    /^import\s+(?!type\b).*from\s+['"]\.\/(missionsData|missionsCatalog|fusionDmwData|trophiesData|encyclopediaData|bestiaryCatalog)['"]/m;
   if (staticImportRe.test(content)) {
     fail(`Static import of lazy data module detected in ${coreFile}`);
   }
@@ -55,9 +55,11 @@ try {
         export * from './src/data/walkthroughData.ts';
         export * from './src/data/missablesData.ts';
         export * from './src/data/missionsData.ts';
+        export * from './src/data/missionsCatalog.ts';
         export * from './src/data/fusionDmwData.ts';
         export * from './src/data/trophiesData.ts';
         export * from './src/data/encyclopediaData.ts';
+        export * from './src/data/bestiaryCatalog.ts';
         export * from './src/data/trackables.ts';
       `,
       resolveDir: root,
@@ -88,6 +90,38 @@ try {
   if (mod.MISSION_CATEGORIES.length !== 10) errors.push(`Expected 10 Mission categories, got ${mod.MISSION_CATEGORIES.length}`);
   const missionSum = mod.MISSION_CATEGORIES.reduce((s, c) => s + c.count, 0);
   if (missionSum !== 300) errors.push(`Expected Mission categories sum = 300, got ${missionSum}`);
+  if (mod.ALL_300_MISSIONS.length !== 300) errors.push(`Expected 300 individual missions in missionsCatalog.ts, got ${mod.ALL_300_MISSIONS.length}`);
+  const mIds = new Set();
+  for (const m of mod.ALL_300_MISSIONS) {
+    if (mIds.has(m.id)) errors.push(`Duplicate mission catalog ID: ${m.id}`);
+    mIds.add(m.id);
+    if (!m.title || !m.unlock || !m.target || !m.reward || m.stars < 1 || m.stars > 10) {
+      errors.push(`Incomplete mission catalog entry: ${m.code}`);
+    }
+    if (m.chestCount !== m.chests.length) errors.push(`chestCount mismatch on ${m.code}`);
+    const bareCode = m.code.slice(1);
+    if (m.unlock.includes(`Mission ${bareCode}`)) {
+      errors.push(`Circular self-unlock on ${m.code}: ${m.unlock}`);
+    }
+    for (const c of m.chests) {
+      const opens = (c.match(/\(/g) || []).length;
+      const closes = (c.match(/\)/g) || []).length;
+      if (opens !== closes) errors.push(`Unbalanced parentheses in ${m.code} chest: ${c}`);
+    }
+  }
+  const allBestiaryIds = new Set(mod.BESTIARY_ENTRIES.map((b) => b.id));
+  for (const eb of mod.EXTENDED_BESTIARY_ENTRIES) {
+    if (allBestiaryIds.has(eb.id)) errors.push(`Duplicate Bestiary ID: ${eb.id}`);
+    allBestiaryIds.add(eb.id);
+    if (!eb.name || !eb.location || !eb.hpNormal || !eb.weaknesses || !eb.stealAndDrop) {
+      errors.push(`Incomplete extended Bestiary entry: ${eb.id}`);
+    }
+    if (/\bCh\. 11\b/.test(eb.location) || /Prologue-/.test(eb.location)) {
+      errors.push(`Invalid Reunion location on ${eb.id}: ${eb.location}`);
+    }
+  }
+  if (allBestiaryIds.size < 370) errors.push(`Expected >=370 total Bestiary entries, got ${allBestiaryIds.size}`);
+  if (mod.ALL_TRACKABLE_IDS.length !== 211) errors.push(`Canonical trackable count must remain 211, got ${mod.ALL_TRACKABLE_IDS.length}`);
   if (mod.MISSABLE_MISSION_UNLOCKS.length !== 16) errors.push(`Expected 16 missable mission unlocks, got ${mod.MISSABLE_MISSION_UNLOCKS.length}`);
   if (mod.DMW_IMAGES.length !== 18) errors.push(`Expected 18 DMW images, got ${mod.DMW_IMAGES.length}`);
   if (mod.GENJI_PIECES.length < 4) errors.push(`Expected >=4 Genji pieces, got ${mod.GENJI_PIECES.length}`);
@@ -142,9 +176,11 @@ try {
     const indexHtml = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8');
     for (const chunkPrefix of [
       'missions-data',
+      'missions-catalog',
       'fusion-dmw-data',
       'trophies-data',
       'encyclopedia-reference',
+      'bestiary-catalog',
       'firebase',
     ]) {
       if (!files.some((f) => f.startsWith(chunkPrefix) && f.endsWith('.js'))) {
@@ -166,7 +202,7 @@ try {
   }
 
   console.log(
-    `[audit:data] PASS — ${mod.ALL_TRACKABLE_IDS.length} UI-verified trackables, ${mod.WALKTHROUGH_STOPS.length} stops (Prologue–Ch.10), 5 Fan Clubs, 6 Wutai Spies, 7 Wonders, 12 Wagon Parts, 300 Missions (10 cats + 16 missable unlocks), 18 DMW, ${mod.GENJI_PIECES.length} Genji/Heike, ${mod.BESTIARY_ENTRIES.length} Bestiary, 16 Shops, 51 Trophies (1,000G), 0 inline styles, 0 dropped Tailwind tints.`,
+    `[audit:data] PASS — ${mod.ALL_TRACKABLE_IDS.length} UI-verified trackables, ${mod.WALKTHROUGH_STOPS.length} stops (Prologue–Ch.10), 5 Fan Clubs, 6 Wutai Spies, 7 Wonders, 12 Wagon Parts, ${mod.ALL_300_MISSIONS.length} individual Missions (10 cats + 16 missable unlocks), 18 DMW, ${mod.GENJI_PIECES.length} Genji/Heike, ${mod.BESTIARY_ENTRIES.length + mod.EXTENDED_BESTIARY_ENTRIES.length} Bestiary (${mod.BESTIARY_ENTRIES.length} curated + ${mod.EXTENDED_BESTIARY_ENTRIES.length} catalog), 16 Shops, 51 Trophies (1,000G), 0 inline styles, 0 dropped Tailwind tints.`,
   );
 } finally {
   fs.rmSync(tempDir, { recursive: true, force: true });

@@ -394,6 +394,8 @@ export function App() {
               <MissionsView
                 checked={guide.state.checked}
                 onToggle={guide.toggleItem}
+                editionMode={guide.state.preferences.editionMode}
+                spoilerSafe={guide.state.preferences.spoilerSafe}
                 focusRequest={focusRequest}
                 onClearFocus={handleClearFocus}
               />

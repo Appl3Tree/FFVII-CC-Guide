@@ -181,6 +181,23 @@ export interface MilestoneMissionEntry {
   tip: string;
 }
 
+export interface IndividualMissionEntry {
+  id: string;
+  code: string;
+  category: string;
+  subcategory: string;
+  title: string;
+  pspTitle?: string;
+  stars: number;
+  unlock: string;
+  target: string;
+  chestCount: number;
+  chests: string[];
+  reward: string;
+  missable?: boolean;
+  reunionNote?: string;
+}
+
 export interface DmwImageEntry {
   id: string;
   name: string;
@@ -215,11 +232,21 @@ export interface StatTransferItem {
   shortcutMateria: string;
 }
 
+export type BestiaryCategory =
+  | 'Story Boss'
+  | 'Rare Mission Enemy'
+  | 'Superboss'
+  | 'Shinra & Wutai'
+  | 'Genesis Forces'
+  | 'Machines'
+  | 'Monsters & Wildlife'
+  | 'Mission Boss & Variants';
+
 export interface BestiaryEntry {
   id: string;
   name: string;
   spoilerAlias?: string;
-  category: 'Story Boss' | 'Rare Mission Enemy' | 'Superboss';
+  category: BestiaryCategory;
   location: string;
   hpNormal: string;
   hpHard?: string;

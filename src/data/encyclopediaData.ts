@@ -406,7 +406,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     location: 'M9-6-1: Toughest Monsters',
     hpNormal: '399,999',
     hpHard: '399,999',
-    editionNote: 'Named Kactaar in Reunion HD (M9-6-1; 399,999 HP and 999 MP on Hard) and Kactuare on PSP.',
+    editionNote: 'M9-6-1 boss (399,999 HP on Normal and Hard; displays as Kactaar in Reunion HD Auto-Libra and Kactuare on PSP — distinct from M9-4-3’s Lv. 83 / 99,999-HP Kactaar).',
     weaknesses: 'Immune: Poison, Silence, Death, Stop, Stun, Blow Away',
     stealAndDrop: 'Steal: Doc Code · Drop: Luck Stone',
     tactics:

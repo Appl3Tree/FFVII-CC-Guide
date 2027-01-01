@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BESTIARY_ENTRIES, SHOPS_CATALOG } from '../../data/encyclopediaData';
 import { resolveSpoilerString } from '../../lib/spoilerText';
-import type { EditionMode } from '../../types/guide';
+import type { BestiaryEntry, EditionMode } from '../../types/guide';
 import { SpoilerText } from '../ui/SpoilerText';
 
 interface CodexViewProps {
@@ -13,6 +13,20 @@ interface CodexViewProps {
 
 type CodexTab = 'bestiary' | 'shops';
 
+const BESTIARY_CATEGORIES = [
+  'all',
+  'Story Boss',
+  'Superboss',
+  'Rare Mission Enemy',
+  'Mission Boss & Variants',
+  'Shinra & Wutai',
+  'Genesis Forces',
+  'Machines',
+  'Monsters & Wildlife',
+] as const;
+
+const PAGE_SIZE = 24;
+
 export function CodexView({
   editionMode,
   spoilerSafe,
@@ -22,7 +36,41 @@ export function CodexView({
   const [section, setSection] = useState<CodexTab>('bestiary');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('all');
+  const [extendedBestiary, setExtendedBestiary] = useState<BestiaryEntry[] | null>(null);
+  const [loadingExtended, setLoadingExtended] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const codexTopRef = useRef<HTMLDivElement | null>(null);
   const isPsp = editionMode === 'psp-2007';
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
+
+  // Lazily load the 335-enemy extended Bestiary chunk once CodexView opens on Bestiary
+  useEffect(() => {
+    if (section !== 'bestiary' || extendedBestiary) return;
+    let active = true;
+    setLoadingExtended(true);
+    import('../../data/bestiaryCatalog')
+      .then((mod) => {
+        if (active) setExtendedBestiary(mod.EXTENDED_BESTIARY_ENTRIES);
+      })
+      .finally(() => {
+        if (active) setLoadingExtended(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [section, extendedBestiary]);
+
+  const allBestiary = useMemo(
+    () => (extendedBestiary ? [...BESTIARY_ENTRIES, ...extendedBestiary] : BESTIARY_ENTRIES),
+    [extendedBestiary],
+  );
 
   useEffect(() => {
     if (!focusRequest) return;
@@ -30,35 +78,73 @@ export function CodexView({
     if (SHOPS_CATALOG.some((s) => s.id === targetId)) {
       setSection('shops');
       setQuery('');
-    } else if (BESTIARY_ENTRIES.some((b) => b.id === targetId)) {
+      const timer = window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        onClearFocus?.();
+      }, 100);
+      return () => window.clearTimeout(timer);
+    }
+    if (targetId.startsWith('bestiary-')) {
       setSection('bestiary');
       setCategory('all');
       setQuery('');
+      setPendingFocusId(targetId);
     }
-    const timer = window.setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      onClearFocus?.();
-    }, 100);
-    return () => window.clearTimeout(timer);
   }, [focusRequest, onClearFocus]);
 
   const filteredBestiary = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BESTIARY_ENTRIES.filter((entry) => {
+    return allBestiary.filter((entry) => {
       if (category !== 'all' && entry.category !== category) return false;
       if (!q) return true;
       const visibleName =
         spoilerSafe && entry.spoilerAlias ? entry.spoilerAlias : entry.name;
+      const visibleLocation = resolveSpoilerString(entry.location, spoilerSafe);
+      const visibleStealDrop = resolveSpoilerString(entry.stealAndDrop, spoilerSafe);
       const visibleTactics = resolveSpoilerString(entry.tactics, spoilerSafe);
       return (
         visibleName.toLowerCase().includes(q) ||
-        entry.location.toLowerCase().includes(q) ||
-        entry.stealAndDrop.toLowerCase().includes(q) ||
+        visibleLocation.toLowerCase().includes(q) ||
+        visibleStealDrop.toLowerCase().includes(q) ||
         entry.weaknesses.toLowerCase().includes(q) ||
         visibleTactics.toLowerCase().includes(q)
       );
     });
-  }, [query, category, spoilerSafe]);
+  }, [allBestiary, query, category, spoilerSafe]);
+
+  useEffect(() => {
+    if (!pendingFocusId) return;
+    const idx = filteredBestiary.findIndex((b) => b.id === pendingFocusId);
+    if (idx >= 0) {
+      const targetPage = Math.floor(idx / PAGE_SIZE) + 1;
+      const id = pendingFocusId;
+      setPendingFocusId(null);
+      setPage(targetPage);
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollTimerRef.current = null;
+        onClearFocus?.();
+      }, 120);
+      return;
+    }
+    if (extendedBestiary) {
+      setPendingFocusId(null);
+      onClearFocus?.();
+    }
+  }, [pendingFocusId, filteredBestiary, extendedBestiary, onClearFocus]);
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage);
+    codexTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const totalPages = Math.max(1, Math.ceil(filteredBestiary.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const visibleBestiary = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filteredBestiary.slice(start, start + PAGE_SIZE);
+  }, [filteredBestiary, safePage]);
 
   const filteredShops = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -66,6 +152,7 @@ export function CodexView({
     return SHOPS_CATALOG.filter(
       (s) =>
         s.name.toLowerCase().includes(q) ||
+        (s.pspAltName ?? '').toLowerCase().includes(q) ||
         s.unlockCondition.toLowerCase().includes(q) ||
         s.keyStock.some((item) => item.name.toLowerCase().includes(q)),
     );
@@ -73,23 +160,24 @@ export function CodexView({
 
   return (
     <div className="space-y-5">
-      <div className="cc-card rounded-2xl p-5">
+      <div ref={codexTopRef} className="cc-card rounded-2xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-mako)]">
-              Stats, Tactics, and Prices
+              Stats, Weaknesses, Steals, Drops, and Prices
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
               Bestiary and Shops
             </h1>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2" role="group" aria-label="Bestiary and Shops sections">
             <button
               type="button"
               aria-pressed={section === 'bestiary'}
               onClick={() => {
                 setSection('bestiary');
                 setCategory('all');
+                setPage(1);
               }}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
                 section === 'bestiary'
@@ -97,7 +185,7 @@ export function CodexView({
                   : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
               }`}
             >
-              Bestiary ({BESTIARY_ENTRIES.length})
+              Bestiary ({allBestiary.length})
             </button>
             <button
               type="button"
@@ -105,6 +193,7 @@ export function CodexView({
               onClick={() => {
                 setSection('shops');
                 setCategory('all');
+                setPage(1);
               }}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
                 section === 'shops'
@@ -117,34 +206,40 @@ export function CodexView({
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-3 space-y-2.5">
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder={
               section === 'bestiary'
-                ? 'Search Minerva, Magic Pot, Holy Tonberry, Three Stars, Bahamut…'
+                ? 'Search Minerva, Magic Pot, Black Widow, Crescent Unit, Kactaar, Dark Matter, M9-6-2…'
                 : 'Search Genji Helm, Dualcast, Quake, QMC+, Shade, Wizard Bracelet…'
             }
             aria-label="Filter Bestiary or Shops"
-            className="cc-input flex-1 rounded-xl px-3 py-2 text-xs"
+            className="cc-input w-full rounded-xl px-3 py-2 text-xs"
           />
           {section === 'bestiary' && (
-            <div className="flex flex-wrap gap-1.5">
-              {['all', 'Story Boss', 'Rare Mission Enemy', 'Superboss'].map((cat) => (
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter Bestiary by category">
+              {BESTIARY_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   aria-pressed={category === cat}
-                  onClick={() => setCategory(cat)}
+                  onClick={() => {
+                    setCategory(cat);
+                    setPage(1);
+                  }}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
                     category === cat
                       ? 'tab-pill-active'
                       : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
                   }`}
                 >
-                  {cat === 'all' ? 'All' : cat}
+                  {cat === 'all' ? `All (${allBestiary.length})` : cat}
                 </button>
               ))}
             </div>
@@ -153,45 +248,92 @@ export function CodexView({
       </div>
 
       {section === 'bestiary' ? (
-        <div className="grid gap-3 md:grid-cols-2">
-          {filteredBestiary.map((entry) => {
-            const nameText =
-              spoilerSafe && entry.spoilerAlias
-                ? `[[SPOILER:${entry.spoilerAlias}|${entry.name}]]`
-                : entry.name;
-            return (
-              <article key={entry.id} id={entry.id} className="cc-card rounded-2xl p-4 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-                    <SpoilerText text={nameText} spoilerSafe={spoilerSafe} />
-                  </h2>
-                  <span className="cc-badge-mako rounded px-2 py-0.5 font-mono text-[10px] font-bold">
-                    {entry.category}
+        <section className="space-y-4">
+          {loadingExtended && !extendedBestiary && (
+            <p role="status" className="font-mono text-[11px] text-[var(--ink-muted)]">
+              Loading full 370-enemy Crisis Core / Reunion Bestiary…
+            </p>
+          )}
+          {visibleBestiary.length === 0 ? (
+            <div role="status" className="cc-card rounded-2xl p-6 text-center text-xs text-[var(--ink-secondary)]">
+              No enemies match your current search or category filter. Clear the search box or switch back to All.
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-3 md:grid-cols-2">
+                {visibleBestiary.map((entry) => {
+                  const nameText =
+                    spoilerSafe && entry.spoilerAlias
+                      ? `[[SPOILER:${entry.spoilerAlias}|${entry.name}]]`
+                      : entry.name;
+                  return (
+                    <article key={entry.id} id={entry.id} className="cc-card rounded-2xl p-4 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+                          <SpoilerText text={nameText} spoilerSafe={spoilerSafe} />
+                        </h2>
+                        <span className="cc-badge-mako rounded px-2 py-0.5 font-mono text-[10px] font-bold">
+                          {entry.category}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-mono text-[11px] text-[var(--accent-buster)]">
+                        HP: {entry.hpNormal}
+                        {entry.hpHard ? ` · Hard: ${entry.hpHard}` : ''} ·{' '}
+                        <SpoilerText text={entry.location} spoilerSafe={spoilerSafe} />
+                      </p>
+                      <p className="mt-1.5 text-[var(--ink-secondary)]">
+                        <strong className="text-[var(--ink-primary)]">Weaknesses:</strong>{' '}
+                        {entry.weaknesses}
+                      </p>
+                      <p className="mt-1 text-[var(--ink-secondary)]">
+                        <strong className="text-[var(--ink-primary)]">Steal / Drop:</strong>{' '}
+                        <SpoilerText text={entry.stealAndDrop} spoilerSafe={spoilerSafe} />
+                      </p>
+                      <p className="mt-1 text-[var(--ink-primary)]">
+                        <SpoilerText text={entry.tactics} spoilerSafe={spoilerSafe} />
+                      </p>
+                      {entry.editionNote && (
+                        <p className="mt-1 font-mono text-[10px] text-[var(--accent-mako)]">
+                          <SpoilerText text={entry.editionNote} spoilerSafe={spoilerSafe} />
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Bestiary pagination"
+                  className="cc-card flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3 text-xs"
+                >
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => goToPage(Math.max(1, safePage - 1))}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 font-semibold text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    ← Previous
+                  </button>
+                  <span className="font-mono text-[11px] text-[var(--ink-secondary)]">
+                    Page {safePage} of {totalPages} ({filteredBestiary.length} enemies)
                   </span>
-                </div>
-                <p className="mt-1 font-mono text-[11px] text-[var(--accent-buster)]">
-                  HP: {entry.hpNormal}
-                  {entry.hpHard ? ` · Hard: ${entry.hpHard}` : ''} · {entry.location}
-                </p>
-                <p className="mt-1.5 text-[var(--ink-secondary)]">
-                  <strong className="text-[var(--ink-primary)]">Weaknesses:</strong>{' '}
-                  {entry.weaknesses}
-                </p>
-                <p className="mt-1 text-[var(--ink-secondary)]">
-                  <strong className="text-[var(--ink-primary)]">Steal / Drop:</strong>{' '}
-                  {entry.stealAndDrop}
-                </p>
-                <p className="mt-1 text-[var(--ink-primary)]">
-                  <SpoilerText text={entry.tactics} spoilerSafe={spoilerSafe} />
-                </p>
-                {entry.editionNote && (
-                  <p className="mt-1 font-mono text-[10px] text-[var(--accent-mako)]">
-                    <SpoilerText text={entry.editionNote} spoilerSafe={spoilerSafe} />
-                  </p>
-                )}
-              </article>
-            );
-          })}
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => goToPage(Math.min(totalPages, safePage + 1))}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 font-semibold text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Next →
+                  </button>
+                </nav>
+              )}
+            </>
+          )}
+        </section>
+      ) : filteredShops.length === 0 ? (
+        <div role="status" className="cc-card rounded-2xl p-6 text-center text-xs text-[var(--ink-secondary)]">
+          No shops match your current search.
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -218,17 +360,15 @@ export function CodexView({
                 {shop.keyStock.map((item) => (
                   <li
                     key={item.name}
-                    className="cc-divider-row flex items-center justify-between gap-2 pb-1 last:border-none"
+                    className="flex items-start justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1.5"
                   >
-                    <span className="text-[var(--ink-primary)]">
-                      {item.name}
-                      {item.note ? (
-                        <span className="ml-1 text-[var(--ink-muted)]">
-                          (<SpoilerText text={item.note} spoilerSafe={spoilerSafe} />)
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="font-mono font-semibold text-[var(--accent-buster)]">
+                    <div>
+                      <span className="font-semibold text-[var(--ink-primary)]">{item.name}</span>
+                      {item.note && (
+                        <p className="text-[10.5px] text-[var(--ink-secondary)]">{item.note}</p>
+                      )}
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[var(--accent-buster)]">
                       {item.price}
                     </span>
                   </li>

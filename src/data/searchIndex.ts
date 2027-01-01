@@ -239,12 +239,15 @@ let cachedExtendedPromise: Promise<SearchDoc[]> | null = null;
 export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
   if (!cachedExtendedPromise) {
     cachedExtendedPromise = (async () => {
-      const [missionsMod, fusionMod, trophiesMod, codexMod] = await Promise.all([
-        import('./missionsData'),
-        import('./fusionDmwData'),
-        import('./trophiesData'),
-        import('./encyclopediaData'),
-      ]);
+      const [missionsMod, missionsCatalogMod, fusionMod, trophiesMod, codexMod, bestiaryCatalogMod] =
+        await Promise.all([
+          import('./missionsData'),
+          import('./missionsCatalog'),
+          import('./fusionDmwData'),
+          import('./trophiesData'),
+          import('./encyclopediaData'),
+          import('./bestiaryCatalog'),
+        ]);
 
       const docs: SearchDoc[] = [
     ...missionsMod.MISSION_CATEGORIES.map((cat) =>
@@ -280,6 +283,29 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         targetId: m.id,
         keywords: m.unlockRequirement + ' ' + m.tip + ' milestone mission',
         badge: 'Milestone',
+      }),
+    ),
+
+    ...missionsCatalogMod.ALL_300_MISSIONS.map((m) =>
+      makeDoc({
+        id: 'm300:' + m.id,
+        title: m.code + ': ' + m.title,
+        subtitle: `${m.stars}★ · Reward: ${m.reward} · ${m.chestCount} chest${m.chestCount === 1 ? '' : 's'}`,
+        tab: 'missions',
+        targetId: m.id,
+        keywords: [
+          m.code,
+          m.category,
+          m.subcategory,
+          m.pspTitle ?? '',
+          m.unlock,
+          m.target,
+          m.chests.join(' '),
+          m.reward,
+          m.reunionNote ?? '',
+          m.missable ? 'missable' : '',
+        ].join(' '),
+        badge: `${m.stars}★ Mission`,
       }),
     ),
 
@@ -371,7 +397,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
       }),
     ),
 
-    ...codexMod.BESTIARY_ENTRIES.map((b) =>
+    ...[...codexMod.BESTIARY_ENTRIES, ...bestiaryCatalogMod.EXTENDED_BESTIARY_ENTRIES].map((b) =>
       makeDoc({
         id: 'bestiary:' + b.id,
         title: b.name,
@@ -379,7 +405,18 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         subtitle: b.category + ' · HP ' + b.hpNormal + ' · ' + b.location,
         tab: 'codex',
         targetId: b.id,
-        keywords: b.weaknesses + ' ' + b.stealAndDrop + ' ' + b.tactics + ' ' + (b.editionNote ?? '') + ' bestiary enemy boss',
+        keywords:
+          (b.spoilerAlias ? `[[SPOILER:${b.spoilerAlias}|${b.name}]] ` : '') +
+          b.location +
+          ' ' +
+          b.weaknesses +
+          ' ' +
+          b.stealAndDrop +
+          ' ' +
+          b.tactics +
+          ' ' +
+          (b.editionNote ?? '') +
+          ' bestiary enemy boss',
         badge: b.category,
       }),
     ),

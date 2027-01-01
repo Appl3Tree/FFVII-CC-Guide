@@ -41,11 +41,25 @@ try {
     'Seven Wonders',
     'Buster Sword',
     'Three Stars',
+    'M9-6-4',
+    'M7-4-6',
+    'Black Widow',
+    'Crescent Unit',
+    'Kactaar',
+    'Sea Hulk',
+    'Master Tonberry',
   ];
 
   const failures = [];
   for (const q of playerQueries) {
     if (searchDocs(allDocs, q, 5).length === 0) failures.push(`Zero search results for: ${q}`);
+  }
+
+  for (const secret of ['Angeal Penance', 'Genesis Avatar', 'Hollander', 'Final Stand']) {
+    const safeHits = searchDocs(allDocs, secret, 5, true);
+    if (safeHits.length > 0) {
+      failures.push(`Spoiler leaked under spoilerSafe=true for "${secret}": ${safeHits[0].id}`);
+    }
   }
 
   if (failures.length > 0) {

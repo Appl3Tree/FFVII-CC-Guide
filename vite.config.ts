@@ -69,9 +69,11 @@ export default defineConfig({
           (dep) =>
             !dep.includes('firebase') &&
             !dep.includes('missions-data') &&
+            !dep.includes('missions-catalog') &&
             !dep.includes('fusion-dmw-data') &&
             !dep.includes('trophies-data') &&
-            !dep.includes('encyclopedia-reference'),
+            !dep.includes('encyclopedia-reference') &&
+            !dep.includes('bestiary-catalog'),
         ),
     },
     rollupOptions: {
@@ -79,6 +81,9 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
             return 'firebase';
+          }
+          if (id.includes('src/data/missionsCatalog')) {
+            return 'missions-catalog';
           }
           if (id.includes('src/data/missionsData')) {
             return 'missions-data';
@@ -88,6 +93,9 @@ export default defineConfig({
           }
           if (id.includes('src/data/trophiesData')) {
             return 'trophies-data';
+          }
+          if (id.includes('src/data/bestiaryCatalog')) {
+            return 'bestiary-catalog';
           }
           if (id.includes('src/data/encyclopediaData')) {
             return 'encyclopedia-reference';
